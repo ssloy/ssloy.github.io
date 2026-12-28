@@ -24,6 +24,7 @@ markdown_extensions:
         base_path:
             - docs/
             - docs/strange/
+            - docs/strange/td4/
             - docs/tinyrenderer/
             - docs/tinycompiler/
             - docs/tinyoptimizer/
@@ -99,6 +100,10 @@ nav:
     - 'strange things':
         - 'strange/cursed-fire.md'
         - 'strange/earnshaw.md'
+        - 'TD4, a 4-bit computer':
+            - 'strange/td4/index.md'
+            - 'strange/td4/assembly.md'
+            - 'strange/td4/computer.md'
 
 extra:
     analytics:
