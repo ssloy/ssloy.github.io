@@ -280,7 +280,7 @@ You can also switch to `manual`, then the computer makes one step each time you 
 This program is also a good final test, because it uses all 16 blocks.
 If the counting stumbles, you know exactly which block to inspect.
 
-Now let us see [how it works](cpu.md).
+Now let us see [how it works](computer.md).
 
 ??? question "It does not work!"
     - **No LED ever lights up.** Is the second slide switch on `normal`? Is there a clock signal on the pin 2 of `U3`?
