@@ -25,7 +25,7 @@ block 2: 0000 1111
 ```
 
 A program that takes a text in one language and translates it to another one is called a compiler.
-In our case, it goes from python to the bytes of TD4.
+In our case, it goes from python to assembly, and then our assembler makes the bytes.
 
 ## What is inside a compiler
 
@@ -72,7 +72,18 @@ It took us one line of code, since python can read python :)
 ## Code generation
 
 Now we have a tree, and we want a list of TD4 instructions.
-So let us walk through the tree, and append the instructions to a list, `rom`.
+We do not need to think about the bytes, we already have an assembler for that.
+So our code generator will write assembly, one line per instruction.
+A line is what we give to `instruction()`: the source, the destination and the number.
+For example, this is our blinking program:
+
+```
+("0", "OUT", 1)
+("0", "OUT", 2)
+("0", "PC", 0)
+```
+
+Let us walk through the tree, and append such lines to a list, `assembly`.
 
 There are only two things to translate in our program:
 
@@ -83,30 +94,30 @@ But where exactly is the beginning?
 It is not always the block 0, there can be something before the loop.
 Fortunately, it is very easy to find out.
 If there are already three instructions in the list, then the next one goes to the block 3.
-In other words, the address of the next instruction is simply `len(rom)`.
+In other words, the address of the next instruction is simply `len(assembly)`.
 
 ### Our first compiler
 
 ```python
 from assembler import instruction, switches
 
-def translate(statements, rom):
+def translate(statements, assembly):
     for statement in statements:
         match statement:
             case ast.Expr(ast.Call(ast.Name("print"), [ast.Constant(n)])):
-                rom.append(instruction("0", "OUT", n))
+                assembly.append(("0", "OUT", n))
             case ast.While(ast.Constant(True), body):
-                start = len(rom)
-                translate(body, rom)
-                rom.append(instruction("0", "PC", start))
+                start = len(assembly)
+                translate(body, assembly)
+                assembly.append(("0", "PC", start))
             case _:
                 raise SyntaxError(f"I do not understand: {ast.unparse(statement)}")
 
 def compiler(function):
     tree = ast.parse(inspect.getsource(function))
-    rom = []
-    translate(tree.body[0].body, rom)
-    return rom
+    assembly = []
+    translate(tree.body[0].body, assembly)
+    return [instruction(*line) for line in assembly]
 ```
 
 We have already used `match` in our [first simulator](computer.md#let-us-write-a-simulator), but there we compared numbers, and here we compare whole trees.
@@ -116,6 +127,8 @@ We just put a variable `n` in the place of the number, and python fills it for u
 The second `case` is the loop: remember where we are, translate everything inside, and add a jump back to the place we have remembered.
 Note that `translate()` calls itself to translate the body.
 The program is a tree, and this is how we walk through a tree.
+
+When the whole program is translated, the last line of `compiler()` gives the list to our assembler, and we get the bytes.
 
 ### Moment of truth
 
@@ -186,9 +199,9 @@ From now on, all we have to do is to teach it new lines, one `case` at a time.
 
         ```python
         case ast.AugAssign(ast.Name(reg), ast.Add(), ast.Constant(n)):
-            rom.append(instruction(reg, reg, n))
+            assembly.append((reg, reg, n))
         case ast.Expr(ast.Call(ast.Name("print"), [ast.Name("B")])):
-            rom.append(instruction("B", "OUT"))
+            assembly.append(("B", "OUT", 0))
         ```
 
         In the second `case` we write `"B"` and not a variable, because the output can only be connected to `B`.
@@ -247,24 +260,24 @@ So the new `case` looks a lot like the previous one:
 
 ??? example "translate() with conditions"
     ```python hl_lines="14-18" linenums="1"
-    def translate(statements, rom):
+    def translate(statements, assembly):
         for statement in statements:
             match statement:
                 case ast.Expr(ast.Call(ast.Name("print"), [ast.Constant(n)])):
-                    rom.append(instruction("0", "OUT", n))
+                    assembly.append(("0", "OUT", n))
                 case ast.Expr(ast.Call(ast.Name("print"), [ast.Name("B")])):
-                    rom.append(instruction("B", "OUT"))
+                    assembly.append(("B", "OUT", 0))
                 case ast.AugAssign(ast.Name(reg), ast.Add(), ast.Constant(n)):
-                    rom.append(instruction(reg, reg, n))
+                    assembly.append((reg, reg, n))
                 case ast.While(ast.Constant(True), body):
-                    start = len(rom)
-                    translate(body, rom)
-                    rom.append(instruction("0", "PC", start))
+                    start = len(assembly)
+                    translate(body, assembly)
+                    assembly.append(("0", "PC", start))
                 case ast.If(ast.Name("carry"), body, []):
-                    hole = len(rom)
-                    rom.append(None)
-                    translate(body, rom)
-                    rom[hole] = instruction("0", "PC", len(rom), conditional=True)
+                    hole = len(assembly)
+                    assembly.append(None)
+                    translate(body, assembly)
+                    assembly[hole] = ("0", "PC", len(assembly), True)
                 case _:
                     raise SyntaxError(f"I do not understand: {ast.unparse(statement)}")
     ```
@@ -274,7 +287,7 @@ A loop jumps backwards, so when we write the jump, we already know where to go.
 And a condition jumps forward: if there is no carry, skip the body.
 This jump comes before the body, and we do not know yet where the body ends.
 
-So we put `None` in the list to reserve the block, translate the body, and only then come back and write the jump.
+So we put `None` in the list to reserve the block, translate the body, and only then come back and write the jump; `True` at the end means that it is conditional.
 This trick is called **backpatching**, and real compilers do it too.
 
 ```python
@@ -301,6 +314,11 @@ At 10 instructions per second, it is exactly 5 seconds.
     If you put a `print(B)` between them, the condition will never be true.
     Our compiler does not check it, so it is up to us to be careful.
 
+### And all the rest
+
+I have added a few other instructions in the same way: `B -= 4`, `B = 12`, `A = B`, `A = input()`, `else`, `if not carry` and `break`.
+There is nothing new in them, so I will not describe them here, the complete code is available [in this commit](https://github.com/ssloy/td4/tree/2bdfde09304fcf89f86de722218f928e32344318).
+
 ## Optimization
 
 Our compiler is not very smart.
@@ -324,6 +342,6 @@ Being clever is the job of the third part: it looks at the whole list of instruc
 
 For a lighthouse it is not a big deal.
 But we only have 16 blocks, and sooner or later we will want to write a program that does not fit.
-Then every instruction will count, and we will come back here.
+Then every instruction will count, and this is what the [next chapter](optimizer.md) is about.
 
 --8<-- "comments.html"
