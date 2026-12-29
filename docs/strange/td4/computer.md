@@ -314,7 +314,7 @@ def adder(x, y):
 
 class CPU:
     def __init__(self, rom):
-        self.rom = rom
+        self.rom = rom + [0] * (16 - len(rom)) # unused blocks are all off
         self.reset()
 
     def reset(self):
