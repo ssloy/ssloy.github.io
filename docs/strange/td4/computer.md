@@ -148,7 +148,7 @@ The instruction `JNC` ("jump if no carry") looks at it to decide whether to jump
 Now we can write a simulator as people usually do: take the documentation, and transcribe the instructions one by one.
 
 ```python
-def simulate(rom, ticks, switches=0):
+def simulate(rom, ticks, keyboard=0):
     A = B = LEDs = PC = carry = 0
     for tick in range(1, ticks+1):
         opcode, Im = rom[PC] // 16, rom[PC] % 16            # fetch and decode
@@ -156,11 +156,11 @@ def simulate(rom, ticks, switches=0):
         match opcode:                                       # execute
             case 0b0000: overflow, A = divmod(A + Im, 16)   # ADD A, Im
             case 0b0001: A = B                              # MOV A, B
-            case 0b0010: A = switches                       # IN  A
+            case 0b0010: A = keyboard                       # IN  A
             case 0b0011: A = Im                             # MOV A, Im
             case 0b0100: B = A                              # MOV B, A
             case 0b0101: overflow, B = divmod(B + Im, 16)   # ADD B, Im
-            case 0b0110: B = switches                       # IN  B
+            case 0b0110: B = keyboard                       # IN  B
             case 0b0111: B = Im                             # MOV B, Im
             case 0b1001: LEDs = B                           # OUT B
             case 0b1011: LEDs = Im                          # OUT Im

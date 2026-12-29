@@ -104,6 +104,7 @@ nav:
             - 'strange/td4/index.md'
             - 'strange/td4/assembly.md'
             - 'strange/td4/computer.md'
+            - 'strange/td4/assembler.md'
 
 extra:
     analytics:
