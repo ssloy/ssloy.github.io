@@ -1,14 +1,14 @@
 ---
-title: Let us write an assembler
+title: Assembler
 ---
 
-# Let us write an assembler
+# Assembler
 
-We know everything about our computer, and we even have [its simulator](computer.md#a-better-simulator) in a few lines of Python.
+We know everything about our computer, and we even have [its simulator](mystery.md#a-better-simulator) in a few lines of python.
 But programming it is still a pain: we think in terms of instructions, look up the opcodes, put the bits together, mirror them, and flip the switches.
 The last part is fun, all the rest is a job for a machine.
 
-A program that does this job is called an **assembler**.
+A program that does this job is called an assembler.
 We give it a list of instructions, and it gives us the bytes, one byte per instruction.
 It does not try to be smart: we still decide which instructions to use, the assembler only takes care of the bits.
 
@@ -27,9 +27,9 @@ Ours will have about a dozen.
 ## One instruction, one byte
 
 Let us start with the smallest possible program, a single instruction.
-How do we find the byte for "send 1 to the LEDs", or `print(1)` in Python?
+How do we find the byte for "send 1 to the LEDs", or `print(1)` in python?
 
-Recall that TD4 has [only one instruction](computer.md#one-instruction-to-rule-them-all):
+Recall that TD4 has [only one instruction](mystery.md#one-instruction-to-rule-them-all):
 
 $$\text{destination} \leftarrow \text{source} + n$$
 
@@ -107,8 +107,11 @@ The opcode goes to the upper half of the byte, and the number goes to the lower 
 
 ```python
 def instruction(source, dest, n=0, conditional=False):
-    return OPCODES[source, dest, conditional] * 16 + n
+    return OPCODES[source, dest, conditional] * 16 + n % 16
 ```
+
+There is only room for four bits, hence `n % 16`.
+It also lets us write negative numbers: -1 becomes 15, and we know that [adding 15 is the same as subtracting 1](mystery.md#there-is-no-subtraction).
 
 Let us check it with `print(1)`:
 
@@ -167,7 +170,7 @@ block 2: 0000 1111
 
 Compare it with the video, all the switches are in their places:
 
-<video src="../assembly/blink.mp4" autoplay loop muted playsinline></video>
+<video src="../kit/blink.mp4" autoplay loop muted playsinline></video>
 
 If you do not have the board at hand, run the program in the simulator:
 
@@ -208,7 +211,7 @@ We did.
 It was us who understood that `print(1)` means "send zero plus one to the output", and it was us who turned the `while True` loop into a jump to the block 0.
 
 It would be much nicer to write only the right column, and let the computer figure out the left one.
-A program that does it is called a **compiler**, and this is what we are going to write next.
+A program that does it is called a compiler, and this is what we are going to write next.
 
 ??? question "Try it yourself: a counter"
     This program counts on the LEDs:
@@ -220,6 +223,6 @@ A program that does it is called a **compiler**, and this is what we are going t
     ```
 
     Translate it to a list of calls to `instruction()`, and print the switches.
-    You will find the answer [here](computer.md#let-us-count).
+    You will find the answer [here](mystery.md#let-us-count).
 
 --8<-- "comments.html"

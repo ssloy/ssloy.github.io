@@ -1,8 +1,10 @@
-# Assembly
+---
+title: Build the kit
+---
 
-No, not the assembly language, we will get there [later](computer.md).
-First we need to build the computer.
+# Build the kit
 
+Before we can program the computer, we need to build it.
 There are many variants of TD4 out there.
 Here I describe the board made by MuseLab v1.3; the schematic and the list of components can be found in its [GitHub repository](https://github.com/wuxx/TD4-4BIT-CPU).
 
@@ -18,11 +20,6 @@ I helped along the way, especially with the surface-mount components, so here ar
 - a micro-USB cable and a wall charger;
 - desoldering wick, because everyone makes mistakes.
 
-!!! warning "Before you give a soldering iron to a kid"
-    Open the window, and wash your hands afterwards.
-    Wear glasses when you cut the leads: they fly surprisingly far.
-    And obviously, stay around, the thing is at 350°C.
-
 The general rule is **the lowest components first**.
 When you flip the board to solder, it lies flat on the table and holds the components in place.
 If you start with the tall ones, everything else will be falling out.
@@ -31,7 +28,7 @@ If you start with the tall ones, everything else will be falling out.
 
 There are only five of them, four LEDs and the micro-USB connector:
 
-![](assembly/smd-1.jpg)
+![](kit/smd-1.jpg)
 
 I recommend to solder them first.
 It is crucial to get them right, and other components would only get in the way.
@@ -44,7 +41,6 @@ The tiny markings are not very reliable, but it is easy to check with a multimet
 Put it in the diode test mode, and touch both ends of the LED with the probes.
 If nothing happens, swap the probes.
 When the LED glows, the red probe is on the anode (+), and the black one is on the cathode (-).
-
 On the board, the cathode goes to the **bottom**, towards the labels `b3`, `b2`, `b1` and `b0`.
 It is the direction where the little triangles on the silkscreen point.
 
@@ -69,22 +65,18 @@ Once it is soldered, the connector is very hard to remove, so if you discover an
 ## Smoke test
 
 It is time to check our work, before the board gets crowded.
-
-**First, without power.**
-Check once again that there is no short circuit between `GND` and `5V`, the shell might have changed something.
-
-**Then plug the cable.**
-I prefer a wall charger over a computer: if something is wrong, I would rather fry a charger than a USB port.
+First, without power. Check once again that there is no short circuit between `GND` and `5V`, the shell might have changed something.
+Then plug the cable.I prefer a wall charger over a computer: if something is wrong, I would rather fry a charger than a USB port.
 Measure the voltage between two pads of any chip, for example, the pins 24 (top right) and 12 (bottom left) of `U13`.
 It must be close to 5 volts:
 
-![](assembly/smd-2.jpg)
+![](kit/smd-2.jpg)
 
-**Finally, test the LEDs.**
+Finally, test the LEDs.
 Take a 1K resistor from the kit.
 Put one lead in the bottom left hole of `U12`, this is 5V, and touch with the other one the bottom holes of `R12`, `R13`, `R14` and `R15`, one after another:
 
-![](assembly/smd-3.jpg)
+![](kit/smd-3.jpg)
 
 All four LEDs must light up.
 If one does not, it is either badly soldered or reversed, and now is the best moment to fix it.
@@ -110,13 +102,11 @@ There are 27 of them, and here is which one goes where:
 | R10, R11           | 100R   | 2        |
 
 The color bands are hard to read, so do not guess, measure every resistor with the multimeter.
-
-To bend a lead, grab it with the tweezers **near the body** of the component, and bend the free part.
+To bend a lead, grab it with the tweezers near the body of the component, and bend the free part.
 If you bend it right at the body, all the stress goes to the component, and it may crack.
-
 Insert the resistor, flip the board, solder, cut the leads:
 
-![](assembly/resistors.jpg)
+![](kit/resistors.jpg)
 
 A good joint is small, shiny, and looks like a volcano, not like a ball.
 Heat the pad and the lead together, and bring the solder to them, not to the tip of the iron.
@@ -125,11 +115,10 @@ Heat the pad and the lead together, and bring the solder to them, not to the tip
 
 Take a deep breath: there are 128 of them, one for each bit of the program memory.
 The technique is the same, and it is pretty art-therapeutic.
-
-This time **the polarity matters**: the black band goes towards the **top** of the board.
+This time the polarity matters: the black band goes towards the top of the board.
 There is a thick white line on the silkscreen at the same side.
 
-![](assembly/diodes.jpg)
+![](kit/diodes.jpg)
 
 Do it in batches.
 Insert 8 or 16 diodes, check that all the bands look up, flip the board, and solder.
@@ -141,7 +130,7 @@ A programmer will appreciate the total: 256 pads.
     It takes five minutes, and it can save you an evening.
     Put the multimeter in the diode test mode.
     In each group of eight, the band sides are all connected together.
-    So, put the black probe on any of the *upper* pads, and touch the eight *lower* pads with the red one.
+    So, put the black probe on any of the upper pads, and touch the eight lower pads with the red one.
     Each time you must see about 0.6 V.
     If there is nothing, the diode is reversed or there is a bad joint.
 
@@ -154,11 +143,9 @@ A socket has a notch on one side, it shows the orientation of the future chip.
 Electrically the socket works in both directions, but do respect the silkscreen, you will thank yourself later.
 
 !!! warning "The notches do not all look in the same direction"
-    - `U13`: to the top;
-    - `U2`: to the left;
-    - all others: to the **bottom**.
+  `U13`: to the top, `U2`: to the left, all others: to the bottom.
 
-![](assembly/ic-sockets.jpg)
+![](kit/ic-sockets.jpg)
 
 Solder two opposite corners first, then check that the socket sits flat on the board.
 If it does not, press it with a finger while reheating the corner (not the one you are touching!).
@@ -166,12 +153,12 @@ Then solder the rest of the pins.
 
 ## Switches, buttons and capacitors
 
-![](assembly/switches.jpg)
+![](kit/switches.jpg)
 
-- **Blue DIP switches**: `ON` is at the top, and the switch number 1 is on the left.
-- **Red DIP switch**: it is mounted upside down, `ON` is at the bottom. It is not a mistake, look at the silkscreen.
-- **Buttons and slide switches**: no polarity here, they simply fit in the holes.
-- **Capacitors**: all three are 10uF, and **the polarity matters**. The longer lead is the plus, and the stripe on the body marks the minus. The plus is on the right for `C1`, and at the bottom for `C2` and `C3`; it is marked on the board.
+- Blue DIP switches: `ON` is at the top, and the switch number 1 is on the left.
+- Red DIP switch: it is mounted upside down, `ON` is at the bottom. It is not a mistake, look at the silkscreen.
+- Buttons and slide switches: no polarity here, they simply fit in the holes.
+- Capacitors: all three are 10uF, and the polarity matters. The longer lead is the plus, and the stripe on the body marks the minus. The plus is on the right for `C1`, and at the bottom for `C2` and `C3`; it is marked on the board.
 
 As with the sockets, solder two corners of a switch first, and check that it is flat.
 Do not heat the pins for too long, the plastic inside melts easily.
@@ -185,32 +172,31 @@ The chips are more delicate, so a few words before we take the first one.
     Wool and synthetics on a dry winter day are a perfect generator of static electricity.
     A spark that you do not even feel can kill a chip.
 
-    - Take the pullover off *before* you start, and not next to the board: this is precisely the moment when the sparks fly. A cotton T-shirt is the best choice.
-    - Touch something metallic and grounded, like the bare metal of a radiator or of a water tap, before you take a chip. Do it again each time you come back to the table, especially if you walk on a carpet.
-    - Leave the chips in their packaging until the very last moment.
-    - Hold a chip by its plastic body, not by the legs.
+    Take the pullover off *before* you start, and not next to the board: this is precisely the moment when the sparks fly. A cotton T-shirt is the best choice.
+    Touch something metallic and grounded, like the bare metal of a radiator or of a water tap, before you take a chip. Do it again each time you come back to the table, especially if you walk on a carpet.
+    Leave the chips in their packaging until the very last moment.
+    Hold a chip by its plastic body, not by the legs.
 
     No need to be paranoid, these chips have some protection inside. But the precautions are free, and the spare chips are not.
 
-- **Unplug the cable** each time you install or remove a chip.
-- **Match the notches.** A reversed chip dies quickly.
-- **The legs of a new chip are too wide** for the socket. Put the chip on its side on the table, and gently press to bend the whole row at once.
-- **Check all the legs** before you push, it is easy to fold one under the chip.
+Unplug the cable each time you install or remove a chip. Match the notches: a reversed chip dies quickly.
+The legs of a new chip are too wide for the socket, so put the chip on its side on the table, and gently press to bend the whole row at once.
+Check all the legs before you push, it is easy to fold one under the chip.
 
 ## Second smoke test
 
 Before installing all the chips, let us be sure that we will not fry them.
 
 1. Without power, check again that there is no short circuit between `GND` and `5V`.
-2. Plug the cable, and measure the voltage on **every** socket. If you look at a socket with the notch up, 5V is at the top right corner, and the ground is at the bottom left one.
+2. Plug the cable, and measure the voltage on every socket. If you look at a socket with the notch up, 5V is at the top right corner, and the ground is at the bottom left one.
 
 Now unplug the cable, and install one chip only, `U2`.
 It generates the clock and the reset signals, and we can test it alone.
 Choose `1HZ` and `normal` with the slide switches, and plug the cable.
 Put the black probe on `GND`, and the red one on the socket of `U3`, whose notch is at the bottom, so its pin 1 is at the bottom right:
 
-- **Pin 2 is the clock.** The voltage must jump between 0 and 5 V, about once per second. This is the heartbeat of our computer!
-- **Pin 1 is the reset.** It must be 5 V, and fall to 0 if you hold the `RST` button for a second or two.
+- Pin 2 is the clock. The voltage must jump between 0 and 5 V, about once per second. This is the heartbeat of our computer!
+- Pin 1 is the reset. It must be 5 V, and fall to 0 if you hold the `RST` button for a second or two.
 
 ## Chips
 
@@ -228,9 +214,9 @@ Unplug the cable, and install all the others:
 | U12            | 74HC540 | 20   | Octal Buffer and Line Driver with Tri-State Outputs |
 | U13            | 74HC154 | 24   | 4-Line to 16-Line Decoder/Demultiplexer             |
 
-![](assembly/ic.jpg)
+![](kit/ic.jpg)
 
-Many chips look the same and fit in the wrong socket, so **read the markings**.
+Many chips look the same and fit in the wrong socket, so read the markings.
 Do not worry about the letters around the number: `SN74HC161N` is a 74HC161.
 
 ## Hello world
@@ -250,7 +236,7 @@ Set the blue switches, here `1` means `ON`:
 | 7     | `1110 1101`     | f     | `1111 1101`     |
 
 It looks tedious, but there is a pattern.
-The switches 5, 6 and 8 are on **in every block**, and 7 is always off: it means "show the number on the LEDs".
+The switches 5, 6 and 8 are on in every block, and 7 is always off: it means "show the number on the LEDs".
 The switches 1 to 4 are the number to show, and it is simply the number of the block.
 Mind that the switch 1 is the lowest bit.
 
@@ -268,7 +254,7 @@ Mind that the switch 1 is the lowest bit.
 
 Choose `10HZ` and `normal` with the slide switches, plug the cable, and wait for a second:
 
-<video src="../assembly/counter.mp4" autoplay loop muted playsinline></video>
+<video src="../kit/counter.mp4" autoplay loop muted playsinline></video>
 
 
 The LEDs count in binary from 0 to 15, and start over.

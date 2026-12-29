@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" width="560" height="310">
+<g stroke="#87cefa" stroke-width="1.5">
+<line x1="290.0" y1="30" x2="290.0" y2="68"/>
+<line x1="241.6" y1="96" x2="110.4" y2="134"/>
+<line x1="276.2" y1="96" x2="238.8" y2="134"/>
+<line x1="225.0" y1="162" x2="225.0" y2="200"/>
+<line x1="215.9" y1="228" x2="182.1" y2="280"/>
+<line x1="234.1" y1="228" x2="267.9" y2="280"/>
+<line x1="322.9" y1="96" x2="412.1" y2="134"/>
+<line x1="445.0" y1="162" x2="445.0" y2="200"/>
+<line x1="435.9" y1="228" x2="402.1" y2="280"/>
+<line x1="454.1" y1="228" x2="487.9" y2="280"/>
+</g>
+<g font-family="Times New Roman, Times, serif" font-size="18" text-anchor="middle">
+<text x="290" y="21">blink</text>
+<text x="290" y="87">While</text>
+<text x="62" y="153">Constant(True)</text>
+<text x="225" y="153">Expr</text>
+<text x="225" y="219">Call</text>
+<text x="173" y="299">Name(print)</text>
+<text x="277" y="299">Constant(1)</text>
+<text x="445" y="153">Expr</text>
+<text x="445" y="219">Call</text>
+<text x="393" y="299">Name(print)</text>
+<text x="497" y="299">Constant(2)</text>
+</g>
+</svg>
