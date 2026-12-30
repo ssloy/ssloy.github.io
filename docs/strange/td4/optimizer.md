@@ -205,5 +205,12 @@ block f: 0000 1111
 Set the switches, choose the fast clock, and try to win.
 
 The complete code is available [in this commit](https://github.com/ssloy/td4/tree/43ea007f7e2f8147129d66600235e5219392c499).
+Note that so far our compiler uses only the documented instructions, so our programs must work on any version of TD4, and not only on my board.
+
+But do you remember the [undocumented ones](mystery.md#undocumented-instructions)?
+There are two jumps that can go to an address stored in `B`, and we have not used them yet.
+What if we put there the address to come back to?
+A computer with 16 bytes of memory and no stack was never supposed to have subroutines.
+Well, let us see about that.
 
 --8<-- "comments.html"
