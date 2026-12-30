@@ -98,8 +98,6 @@ nav:
         - 'banana/inverse.md'
         - 'banana/rk2.md'
     - 'strange things':
-        - 'strange/cursed-fire.md'
-        - 'strange/earnshaw.md'
         - 'TD4, a 4-bit computer':
             - 'strange/td4/index.md'
             - 'strange/td4/kit.md'
@@ -110,6 +108,8 @@ nav:
             - 'strange/td4/optimizer.md'
             - 'strange/td4/subroutines.md'
             - 'strange/td4/afterword.md'
+        - 'strange/cursed-fire.md'
+        - 'strange/earnshaw.md'
 
 extra:
     analytics:
