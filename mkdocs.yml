@@ -108,6 +108,8 @@ nav:
             - 'strange/td4/assembler.md'
             - 'strange/td4/compiler.md'
             - 'strange/td4/optimizer.md'
+            - 'strange/td4/subroutines.md'
+            - 'strange/td4/afterword.md'
 
 extra:
     analytics:

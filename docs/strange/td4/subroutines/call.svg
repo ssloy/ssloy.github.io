@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 310" width="370" font-family="Times New Roman, Times, serif" font-size="18">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8fc1e3"/></marker></defs>
+<g fill="none" stroke="#8fc1e3">
+<path d="M214 73 C 365 73, 365 258, 264 258" marker-end="url(#a)" />
+<path d="M214 181 C 310 181, 310 265, 264 265" marker-end="url(#a)" />
+<path d="M122 289 C -10 289, -10 100, 96 100" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M122 284 C 40 284, 40 208, 96 208" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</g>
+<text x="104" y="24" fill="#888">0</text>
+<text x="130" y="24" >print(0b001)</text>
+<text x="104" y="51" fill="#888">1</text>
+<text x="130" y="51" >B = 3</text>
+<text x="104" y="78" fill="#888">2</text>
+<text x="130" y="78" >go to wait</text>
+<text x="104" y="105" fill="#888">3</text>
+<text x="130" y="105" >print(0b010)</text>
+<text x="104" y="132" fill="#888">4</text>
+<text x="130" y="132" >A = 4</text>
+<text x="104" y="159" fill="#888">5</text>
+<text x="130" y="159" >B = 7</text>
+<text x="104" y="186" fill="#888">6</text>
+<text x="130" y="186" >go to wait</text>
+<text x="104" y="213" fill="#888">7</text>
+<text x="130" y="213" >print(0b100)</text>
+<text x="130" y="240" >...</text>
+<text x="130" y="267" ><tspan font-style="italic">wait:</tspan> count down</text>
+<text x="130" y="294" >go to B</text>
+</svg>

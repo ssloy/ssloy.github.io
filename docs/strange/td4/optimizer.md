@@ -274,6 +274,6 @@ But do you remember the [undocumented ones](mystery.md#undocumented-instructions
 There are two jumps that can go to an address stored in `B`, and we have not used them yet.
 What if we put there the address to come back to?
 A computer with 16 bytes of memory and no stack was never supposed to have subroutines.
-Well, let us see about that.
+Well, [let us see about that](subroutines.md).
 
 --8<-- "comments.html"
