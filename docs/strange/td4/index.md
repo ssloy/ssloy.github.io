@@ -19,11 +19,12 @@ So fasten your seat belts!
 Here is a teaser:
 
 ```python
-@td4
 def blink():
     while True:
         print(1)
         print(2)
+
+switches(compiler(blink))
 ```
 
 And here is this very program, compiled and running on the real hardware:

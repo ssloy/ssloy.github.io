@@ -45,7 +45,7 @@ But we already have a function that knows everything about the opcodes, it is th
 It answers the question "what does this opcode do?":
 
 ```python
-from cpu import CPU, decoder
+from td4 import TD4, decoder
 
 print(decoder(0b1011, carry=0))
 ```
@@ -175,10 +175,10 @@ Compare it with the video, all the switches are in their places:
 If you do not have the board at hand, run the program in the simulator:
 
 ```python
-cpu = CPU(blink)
+computer = TD4(blink)
 for tick in range(1, 7):
-    cpu.step()
-    print(f"tick {tick}: LEDs {cpu.reg['OUT']:04b}")
+    computer.step()
+    print(f"tick {tick}: LEDs {computer.reg['OUT']:04b}")
 ```
 
 ```

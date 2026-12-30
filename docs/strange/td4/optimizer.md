@@ -202,7 +202,70 @@ block e: 1111 1101
 block f: 0000 1111
 ```
 
-Set the switches, choose the fast clock, and try to win.
+Set the switches, choose the fast clock, and try to win. Check TD4 playing against a kid:
+
+<video src="nim_web.mp4" poster="nim.jpg" controls playsinline preload="none" width="100%"></video>
+
+!!! note "Big compilers do the same"
+    Big optimizing compilers work exactly in this way: they combine a number of optimization passes, and run many of them several times.
+    For example, this is what one of the versions of clang does with `-O3`:
+
+    ??? example "clang -O3 optimization passes"
+        ```
+        -targetlibinfo -tti -targetpassconfig -tbaa -scoped-noalias
+        -assumption-cache-tracker -profile-summary-info -forceattrs -inferattrs
+        -ipsccp -called-value-propagation -attributor -globalopt -domtree -mem2reg
+        -deadargelim -domtree -basicaa -aa -loops -lazy-branch-prob -lazy-block-freq
+        -opt-remark-emitter -instcombine -simplifycfg -basiccg -globals-aa -prune-eh
+        -inline -functionattrs -domtree -sroa -basicaa -aa -memoryssa
+        -early-cse-memssa -speculative-execution -aa -lazy-value-info
+        -jump-threading -correlated-propagation -simplifycfg -domtree -basicaa -aa
+        -loops -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -instcombine
+        -libcalls-shrinkwrap -loops -branch-prob -block-freq -lazy-branch-prob
+        -lazy-block-freq -opt-remark-emitter -pgo-memop-opt -basicaa -aa -loops
+        -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -tailcallelim
+        -simplifycfg -reassociate -domtree -loops -loop-simplify -lcssa-verification
+        -lcssa -basicaa -aa -scalar-evolution -loop-rotate -memoryssa -licm
+        -loop-unswitch -simplifycfg -domtree -basicaa -aa -loops -lazy-branch-prob
+        -lazy-block-freq -opt-remark-emitter -instcombine -loop-simplify
+        -lcssa-verification -lcssa -scalar-evolution -indvars -loop-idiom
+        -loop-deletion -loop-unroll -mldst-motion -phi-values -aa -memdep
+        -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -gvn -phi-values
+        -basicaa -aa -memdep -memcpyopt -sccp -demanded-bits -bdce -aa
+        -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -instcombine
+        -lazy-value-info -jump-threading -correlated-propagation -basicaa -aa
+        -phi-values -memdep -dse -aa -memoryssa -loops -loop-simplify
+        -lcssa-verification -lcssa -scalar-evolution -licm -postdomtree -adce
+        -simplifycfg -domtree -basicaa -aa -loops -lazy-branch-prob -lazy-block-freq
+        -opt-remark-emitter -instcombine -barrier -elim-avail-extern -basiccg
+        -rpo-functionattrs -globalopt -globaldce -basiccg -globals-aa -domtree
+        -float2int -lower-constant-intrinsics -domtree -loops -loop-simplify
+        -lcssa-verification -lcssa -basicaa -aa -scalar-evolution -loop-rotate
+        -loop-accesses -lazy-branch-prob -lazy-block-freq -opt-remark-emitter
+        -loop-distribute -branch-prob -block-freq -scalar-evolution -basicaa -aa
+        -loop-accesses -demanded-bits -lazy-branch-prob -lazy-block-freq
+        -opt-remark-emitter -loop-vectorize -loop-simplify -scalar-evolution -aa
+        -loop-accesses -lazy-branch-prob -lazy-block-freq -loop-load-elim -basicaa
+        -aa -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -instcombine
+        -simplifycfg -domtree -loops -scalar-evolution -basicaa -aa -demanded-bits
+        -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -slp-vectorizer
+        -opt-remark-emitter -instcombine -loop-simplify -lcssa-verification -lcssa
+        -scalar-evolution -loop-unroll -lazy-branch-prob -lazy-block-freq
+        -opt-remark-emitter -instcombine -memoryssa -loop-simplify
+        -lcssa-verification -lcssa -scalar-evolution -licm -lazy-branch-prob
+        -lazy-block-freq -opt-remark-emitter -transform-warning
+        -alignment-from-assumptions -strip-dead-prototypes -globaldce -constmerge
+        -domtree -loops -branch-prob -block-freq -loop-simplify -lcssa-verification
+        -lcssa -basicaa -aa -scalar-evolution -block-freq -loop-sink
+        -lazy-branch-prob -lazy-block-freq -opt-remark-emitter -instsimplify
+        -div-rem-pairs -simplifycfg -domtree -basicaa -aa -memoryssa -loops
+        -loop-simplify -lcssa-verification -lcssa -scalar-evolution -licm -verify
+        -print-module
+        ```
+
+    There are 259 passes in this list!
+    Some of them only collect information about the program, the others improve it.
+    And our three rules together are more or less one of them: [`-simplifycfg`](https://llvm.org/docs/Passes.html#simplifycfg-simplify-the-cfg), which clang runs seven times.
 
 The complete code is available [in this commit](https://github.com/ssloy/td4/tree/43ea007f7e2f8147129d66600235e5219392c499).
 Note that so far our compiler uses only the documented instructions, so our programs must work on any version of TD4, and not only on my board.

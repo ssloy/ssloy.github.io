@@ -122,7 +122,7 @@ def adder(x, y):
     return (x + y) % 16, (x + y) // 16
 
 
-class CPU:
+class TD4:
     def __init__(self, rom):
         self.rom = rom + [0] * (16 - len(rom)) # unused blocks are all off
         self.reset()
@@ -160,10 +160,10 @@ blink = [0b1011_0001,    # print(1)
          0b1011_0010,    # print(2)
          0b1111_0000]    # go to 0
 
-cpu = CPU(blink)
+computer = TD4(blink)
 for tick in range(1, 7):
-    cpu.step()
-    print(f"tick {tick}: LEDs {cpu.reg['OUT']:04b}")
+    computer.step()
+    print(f"tick {tick}: LEDs {computer.reg['OUT']:04b}")
 ```
 
 ```
@@ -247,7 +247,6 @@ All this is nice in theory, but does the real computer agree?
 Here is a program that uses both computed jumps, and this time let us write it in python:
 
 ```python
-@td4
 def test():
     def check():
         A += 1
