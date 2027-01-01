@@ -98,10 +98,11 @@ $$
 $$
 
 But floating point has huge dynamic range.
-The largest finite `double` is greater than $10^{308}$. That number has 308 decimal digits, far beyond what even a 128-bit integer can hold ($10^{38}$ max).
+The largest finite `double` is greater than $10^{308}$. That number has 309 decimal digits, far beyond what even a 128-bit integer can hold ($10^{38}$ max).
 So we need **high-precision arithmetic (bignums)** to do the exact division without overflow.
 
-Modern algorithms like Ryu and Grisu cleverly avoid *most* bignum work: they generate digits quickly with 64/128-bit integer arithmetic, and fall back to bignums only in rare cases (boundary checks, tricky edge cases).
+Modern algorithms cleverly avoid bignum work: Grisu3 generates digits quickly with 64-bit integer arithmetic, and falls back to bignums only in rare cases (about $0.5\%$ of the inputs).
+Ryu goes even further: 64/128-bit integers are all it needs, there are no bignums at all.
 This achieves both correctness (round-trip safety) and speed.
 
 ## Printing the exact stored value
@@ -187,7 +188,7 @@ In fact, this really means that despite that we actually store $n_m$ bits of $m$
 it is a $(n_m+1)$-bit unsigned number.
 The extra 5th bit of our `Float7` is not stored explicitly, it is "hidden" and can be recovered from the value of `e`.
 
-It is also means that mantissa $m$ encodes a fixed-point number with 1 bit for the integer part and $2^{n_m}$ bits for the fraction.
+It is also means that mantissa $m$ encodes a fixed-point number with 1 bit for the integer part and $n_m$ bits for the fraction.
 Therefore, $\frac m {2^{n_m}} \in [0, 2)$.
 Multiplying it by $2^e$ we make the point float by $e$ binary places.
 

@@ -43,7 +43,7 @@ Here is the result of [one of the examples](https://github.com/ssloy/tinycompile
 
 The problem with it was that I needed floating point numbers for ray tracing, and my language doesn't have any other types besides Boolean and 32-bit integers.
 
-There are many libraries on the internet from which I could extract the necessary pieces, such as [Berkeley Softfloat](https://github.com/ssloy/tinycompiler/blob/main/test-programs/gfx/raytracer.wend).
+There are many libraries on the internet from which I could extract the necessary pieces, such as [Berkeley SoftFloat](https://jhauser.us/arithmetic/SoftFloat.html).
 The problem is that they are all designed for execution speed, and almost all of them go beyond 32-bit computations, and I only have 32-bit numbers :(
 
 So, I decided to write a very small C++ library that manipulates only `int32_t` and focuses on code readability rather than execution speed.
@@ -78,7 +78,8 @@ Here are some of the myths I am fighting against:
 
 * **“Floating point is random/unreliable”:** floating point arithmetic is deterministic and follows strict IEEE754 rules. Results may be unexpected, but they are not arbitrary.
 
-    The IEEE standard requires that all implementations must produce exact, bit-for-bit results for **EVERY** operation for which the result can be represented, and the closest possible value for the rest.
+    The IEEE standard requires that all implementations must produce exact, bit-for-bit results for **EVERY** basic operation (addition, subtraction, multiplication, division, square root) for which the result can be represented, and the closest possible value for the rest.
+    For functions like `sin` or `exp`, however, it is only a recommendation.
 
 
 

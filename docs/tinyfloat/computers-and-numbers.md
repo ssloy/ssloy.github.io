@@ -90,7 +90,7 @@ $$
 
 
 Say, we want to represent the real number $0.1$ with our 7 bit fixed-point numbers.
-The closest number we have is $\frac{10}{8} = 0.125$.
+The closest number we have is $\frac{1}{8} = 0.125$.
 Therefore, we commited a 0.025 error.
 
 Often what matters is how big the error is compared to the size of the number.
@@ -111,7 +111,7 @@ There are two natural goals that arise when representing real numbers on a compu
 * Give decent precision everywhere: the numbers should be relatively close to the true reals.
 
 If we used fixed-point, the numbers are evenly spaced. That’s great for precision but terrible for range: you can’t represent both 
-$10^{-30}$ and $10^{30}$ unless you use thousands of bits.
+$10^{-30}$ and $10^{30}$ unless you use about $200$ bits ($10^{60} \approx 2^{200}$).
 
 The solution is to use a logarithmic distribution of representable numbers:
 
