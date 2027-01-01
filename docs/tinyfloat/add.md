@@ -510,18 +510,22 @@ def kahan_sum(arr):
     return s
 ```
 
-Variable `s` is the accumulator, while `c` is the compensation variable.
-The useful obervation to make is that we can approximate the inaccuracy of `s` is it changes from iteration to iteration.
-To do so, consider the expression
+Variable `s` is the accumulator, while `c` is the compensation variable: it remembers the error we made at the previous step.
+Let us see how it works on our old friend $0.25 + 0.0078125$.
+We start with `s = 0.25`, `v = 0.0078125` and `c = 0`. Then
 
-$$
-((a+b)-a)-b.
-$$
+* `t = s + (v - c)` is equal to $0.25$: as we already know, the small number vanishes.
+* `t - s` is what we have **actually** added to the accumulator. It is equal to $0$.
+* `v - c` is what we **wanted** to add. It is equal to $0.0078125$.
+* `c = (t - s) - (v - c)` is the difference between the two, i.e. $-0.0078125$.
 
-Algebraically, this expression equals zero. Numerically, however, this may not be the case.
-In particular, the sum $a+b$ may be rounded to floating-point precision. Subtracting $a$ and $b$ one at a time then yields an approximation of the error of approximating $a+b$.
-Removing $a$ and $b$ from $a+b$ intuitively transitions *from* large orders of magnitude *to* smaller ones rather than vice versa and hence is less likely oto induce rounding error
-than evaluating the sum $a+b$; this observation explains why the error estimate is not itself as prone to rounding issues as the original operation.
+So, we know how much is missing, and we can make up for it at the next iteration.
+If the next number is $0.0078125$ again, then `v - c` is equal to $0.0078125 + 0.0078125 = 0.015625$.
+This is large enough to be noticed: the accumulator becomes $0.265625$, which is exactly representable in `Float8`, and `c` goes back to $0$.
+This way, `kahan_sum` adds up our $128$ numbers to $1.0$, just like the pairwise summation does.
+
+But wait, `c` is computed with the very same imprecise operations, can we trust it?
+We can. As long as the accumulator is not smaller (in absolute value) than the number we add to it, `c` is equal to the rounding error of the addition **exactly**, down to the last bit.
 
 Let us confront all the implementations on more real world-like data.
 Here I want to sum $128$ random numbers from the range $(-0.25, 0.25)$:
@@ -546,6 +550,8 @@ Kahan sum:       0.015625
 True sum:        0.015625
 ```
 As expected, naïve sum is way off the true result, pairwise summation gives a reasonable approximation, and Kahan summation is the best.
+Of course, one experiment does not prove anything, so I have repeated it for all the seeds from $0$ to $1999$.
+The average absolute error is $0.125$ for the naïve sum, $0.048$ for the pairwise summation, and only $0.017$ for the Kahan summation.
 
 ## Conclusion
 
