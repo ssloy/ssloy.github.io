@@ -84,6 +84,7 @@ nav:
         - 'tinyfloat/computers-and-numbers.md'
         - 'tinyfloat/print.md'
         - 'tinyfloat/add.md'
+        - 'tinyfloat/mul.md'
         - 'tinyfloat/div.md'
     - 'The banana tossing project':
         - 'banana/index.md'

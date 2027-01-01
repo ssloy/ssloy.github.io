@@ -211,19 +211,19 @@ Floating point addition uses extra bits (to the “right” of the mantissa) dur
 As the mantissa shifts off the end, it shifts into these bits.
 It turns out that three bits suffice for the correct rounding, but we will get to it later.
 
-Let us compute by hand $7 + 0.875$, while paying close attention to this problem:
+Let us compute by hand $7.5 + 0.875$, while paying close attention to this problem:
 
 $$
 \begin{alignat}{2}
-a & = 7     & = 28 \cdot 2^{2-4} \\
-b & =0.875 & = 14 \cdot 2^{0-4}
+a & = 7.5   & = 30 \cdot 2^{2-4} \\
+b & =0.875 & = 28 \cdot 2^{-1-4}
 \end{alignat}
 $$
 
 The exponents differ, $a_e > b_e$, so we need to align them:
 
 $$
-b = 14 \cdot 2^{0-4} = 3.5 \cdot 2^{2-4}.
+b = 28 \cdot 2^{-1-4} = 3.5 \cdot 2^{2-4}.
 $$
 
 In the naïve implementation we truncated 3.5 down to 3, thus introducing an error.
@@ -231,14 +231,14 @@ This time, we keep the fractional part of the mantissa.
 Having the exponents aligned, we can simply add the mantissas:
 
 $$
-a + b = (28 + 3.5) \cdot 2^{2-4} = 31.5 \cdot 2^{2-4}
+a + b = (30 + 3.5) \cdot 2^{2-4} = 33.5 \cdot 2^{2-4}
 $$
 
-Note that we do not enter a vicious cycle here: the addition 28 + 3.5 does not need floating point math, it is made with integers (i.e. in fixed-point representation, since three extra bits suffice for the rounding).
-Now we need to perform the normalization, since $31.5$ exceeds $31$:
+Note that we do not enter a vicious cycle here: the addition 30 + 3.5 does not need floating point math, it is made with integers (i.e. in fixed-point representation, since three extra bits suffice for the rounding).
+Now we need to perform the normalization, since the integer part of $33.5$ exceeds $31$:
 
 $$
-a + b = 15.75 \cdot 2^{3-4}.
+a + b = 16.75 \cdot 2^{3-4}.
 $$
 
 Now we need to correctly round the mantissa following the *round-to-nearest-even-on-ties* rule.
@@ -255,10 +255,10 @@ otherwise:
 Since $0.75 > 0.5$, we can safely conclude that
 
 $$
-a + b = 15.75 \cdot 2^{3-4} \approx 16 \cdot 2^{3-4}.
+a + b = 16.75 \cdot 2^{3-4} \approx 17 \cdot 2^{3-4}.
 $$
 
-Congratulations, the nearest `Float8` to the true sum $7.875$ is $8$!
+Congratulations, the nearest `Float8` to the true sum $8.375$ is $8.5$!
 
 Here is the correct implementation of the addition, I have highlighted the modifications:
 
@@ -276,16 +276,16 @@ Let us try the code on the above example:
 ```python
 from float8 import *
 
-r = Float8.from_float(7) + \
+r = Float8.from_float(7.5) + \
     Float8.from_float(0.875)
-t = Float8.from_float(7 + 0.875)
+t = Float8.from_float(7.5 + 0.875)
 print(f'The sum is {r.m}*2**({r.e}-4) = {float(r)}, expected {float(t)}')
 ```
 
-The result is indeed 8.0, just as expected:
+The result is indeed 8.5, just as expected:
 
 ```
-The sum is 16*2**(3-4) = 8.0, expected 8.0
+The sum is 17*2**(3-4) = 8.5, expected 8.5
 ```
 
 The extra three bits I have allocated are called GRS bits (guard, round and sticky).
