@@ -1,0 +1,3147 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ssloy.github.io/tinyfloat/mul/">
+      
+      
+        <link rel="prev" href="../add/">
+      
+      
+        <link rel="next" href="../div/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Multiplication - Playing with code</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-7F81P6F3D0"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-7F81P6F3D0",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-7F81P6F3D0",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#multiplication" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Playing with code" class="md-header__button md-logo" aria-label="Playing with code" data-md-component="logo">
+      
+  <img src="../../haqreu-plate.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Playing with code
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Multiplication
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Playing with code" class="md-nav__button md-logo" aria-label="Playing with code" data-md-component="logo">
+      
+  <img src="../../haqreu-plate.png" alt="logo">
+
+    </a>
+    Playing with code
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinyrenderer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinyrenderer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/bresenham/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bresenham’s line drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/rasterization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triangle rasterization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/barycentric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Barycentric coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/z-buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hidden faces removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/camera-naive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive camera handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Better camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/shading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/textures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More data!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/tangent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tangent space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/shadow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadow mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/ssao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient occlusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/toon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bonus: toon shading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyrenderer/afterword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afterword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinycompiler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinycompiler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/ast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstract syntax trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/sly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLY: lexer and parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/symtable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Symbol tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Displays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/lexer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DIY lexer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DIY parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinycompiler/afterword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afterword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinyoptimizer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinyoptimizer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyoptimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinyoptimizer/mem2reg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mem2reg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinyfloat
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinyfloat
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computers-and-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computers and Numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../print/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printing floats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addition and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiplication
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiplication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#naive-multiplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naïve multiplication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Naïve multiplication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#catch-1-rounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catch #1: rounding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catch-2-underflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catch #2: underflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correct-multiplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correct multiplication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correct multiplication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#homework-assignment-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Homework assignment #1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-bit-mantissas-and-32-bit-integers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24-bit mantissas and 32-bit integers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24-bit mantissas and 32-bit integers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#back-to-primary-school" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back to primary school
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#digits-in-base-4096" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Digits in base 4096
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#homework-assignment-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Homework assignment #2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numerical-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerical errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Numerical errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#subtract-first-multiply-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subtract first, multiply later
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mind-the-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mind the range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../div/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Division
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The banana tossing project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The banana tossing project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/euler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Counts Seconds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Buys a Better Watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/ground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Misses the Ground
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Learns from its mistakes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/target/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Hits a Target
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/max-range/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Throws Farther
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/least-effort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Lazy Ape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/wind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Jungle Is Windy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/inverse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Learns the Jungle Laws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banana/rk2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Between Two Seconds, Things Happen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    strange things
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    strange things
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD4, a 4-bit computer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TD4, a 4-bit computer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/kit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/computer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meet the computer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/mystery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The missing instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/assembler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/compiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From python to assembly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/optimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimizing compiler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/subroutines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subroutines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/td4/afterword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afterword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/cursed-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cursed fire or #define black magic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strange/earnshaw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mendocino motor and Earnshaw's theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#naive-multiplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naïve multiplication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Naïve multiplication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#catch-1-rounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catch #1: rounding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catch-2-underflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catch #2: underflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correct-multiplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correct multiplication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correct multiplication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#homework-assignment-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Homework assignment #1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-bit-mantissas-and-32-bit-integers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24-bit mantissas and 32-bit integers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24-bit mantissas and 32-bit integers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#back-to-primary-school" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back to primary school
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#digits-in-base-4096" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Digits in base 4096
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#homework-assignment-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Homework assignment #2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numerical-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerical errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Numerical errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#subtract-first-multiply-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subtract first, multiply later
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mind-the-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mind the range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="multiplication">Multiplication</h1>
+<p>Let us continue discussing the most unoptimized 32-bit software floating-point library <a href="https://github.com/ssloy/tinyfloat">TinyFloat</a>.
+In the <a href="../add/">previous chapter</a> we added two floating-point numbers, and it was surprisingly painful: align the exponents, add the mantissas, normalize, round.</p>
+<p>I have good news and bad news.
+The good news is that multiplication is simpler: there is nothing to align.
+The bad news is that the product of two mantissas is twice as long as the mantissas themselves, and it does not fit into a 32-bit integer.</p>
+<p>Just as before, I use 8-bit floating point in Python, and ignore special values (<code>NaN</code>, <code>Inf</code>).
+We will deal with the bad news at the end of the chapter, when we get to the real 32-bit floats.</p>
+<h2 id="naive-multiplication">Naïve multiplication</h2>
+<p>I want to multiply two numbers <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span>, represented by their signs <span class="arithmatex">\(a_s, b_s\)</span>, integer mantissas <span class="arithmatex">\(a_m, b_m\)</span> and exponents <span class="arithmatex">\(a_e, b_e\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align}
+a &amp;= a_s \cdot a_m \cdot 2^{a_e - 4}\\
+b &amp;= b_s \cdot b_m \cdot 2^{b_e - 4}
+\end{align}
+\]</div>
+<p>All we need to do is to regroup the factors:</p>
+<div class="arithmatex">\[
+a \cdot b = (a_s b_s) \cdot (a_m b_m) \cdot 2^{(a_e + b_e - 4) - 4}.
+\]</div>
+<p>And that is it: multiply the signs, multiply the mantissas, add the exponents.
+No need to swap the operands, no need to treat different signs separately.</p>
+<p>Where does the extra <span class="arithmatex">\(-4\)</span> in the exponent come from?
+Recall that the mantissa is a <a href="../print/#column-addition">Q1.4 fixed-point number</a>, it has 4 bits after the binary point.
+The product of two such numbers has 8 bits after the point, while <code>Float8</code> expects only 4.</p>
+<p>Here is a naïve implementation (lines 30-40):</p>
+<details class="example">
+<summary>Naïve multiplication implementation</summary>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#__codelineno-0-40">40</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Float8</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">s</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="nd">@classmethod</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_uint8</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">uint8</span><span class="p">):</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">uint8</span><span class="o">&lt;</span><span class="mi">128</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="n">e</span> <span class="o">=</span> <span class="p">(</span><span class="n">uint8</span> <span class="o">%</span> <span class="mi">128</span><span class="p">)</span> <span class="o">//</span> <span class="mi">16</span> <span class="o">-</span> <span class="mi">4</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">uint8</span> <span class="o">%</span> <span class="mi">128</span><span class="p">)</span> <span class="o">%</span>  <span class="mi">16</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="k">if</span> <span class="n">e</span> <span class="o">==</span> <span class="o">-</span><span class="mi">4</span><span class="p">:</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a>            <span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># if subnormal, increment the exponent, the hidden bit = 0</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a>            <span class="n">m</span> <span class="o">+=</span> <span class="mi">16</span> <span class="c1"># if normal, recover the hidden bit = 1</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__float__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">s</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="o">-</span><span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a>    <span class="nd">@classmethod</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_float</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a>        <span class="n">dist</span> <span class="o">=</span> <span class="p">[</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Float8</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="o">-</span> <span class="nb">abs</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span> <span class="p">]</span> <span class="c1"># distance from |f| to all non-negative Float8</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a>        <span class="n">i</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">j</span> <span class="p">:</span> <span class="n">dist</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>                              <span class="c1"># take the (first) closest</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a>        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">127</span> <span class="ow">and</span> <span class="n">dist</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">dist</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]:</span>                                     <span class="c1"># if tie</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a>            <span class="n">i</span> <span class="o">+=</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">2</span>                                                           <span class="c1"># round to even</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a>        <span class="k">return</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">f</span><span class="o">&gt;=</span><span class="mi">0</span> <span class="k">else</span> <span class="mi">128</span><span class="p">))</span>                       <span class="c1"># do not forget to recover the sign</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28"></a>        <span class="k">return</span> <span class="n">Float8</span><span class="p">(</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="hll">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span></span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="hll">        <span class="n">prod</span> <span class="o">=</span> <span class="n">Float8</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">s</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">s</span><span class="p">,</span>           <span class="c1"># sign</span>
+</span></span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="hll">                      <span class="bp">self</span><span class="o">.</span><span class="n">e</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">e</span> <span class="o">-</span> <span class="mi">4</span><span class="p">,</span>       <span class="c1"># exponent</span>
+</span></span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="hll">                      <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">m</span><span class="p">)</span>           <span class="c1"># mantissa</span>
+</span></span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="hll">
+</span></span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="hll">        <span class="k">while</span> <span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">32</span> <span class="ow">and</span> <span class="n">prod</span><span class="o">.</span><span class="n">e</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>        <span class="c1"># normalize the result</span>
+</span></span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="hll">            <span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">//=</span> <span class="mi">2</span>
+</span></span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37"></a><span class="hll">            <span class="n">prod</span><span class="o">.</span><span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38"></a><span class="hll">
+</span></span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="hll">        <span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">prod</span><span class="o">.</span><span class="n">m</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>                  <span class="c1"># handle overflows (we have no infinities here)</span>
+</span></span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="hll">        <span class="k">return</span> <span class="n">prod</span>
+</span></span></code></pre></div></td></tr></table></div>
+</details>
+<p>Let us consider an example of <span class="arithmatex">\(a=2.5\)</span> and <span class="arithmatex">\(b=3\)</span>.
+In this case, <span class="arithmatex">\(a_e = b_e = 1\)</span>, <span class="arithmatex">\(a_m = 20\)</span> and <span class="arithmatex">\(b_m = 24\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align}
+a &amp;= 2.5 = 20 \cdot 2^{1-4}\\
+b &amp;= 3 = 24 \cdot 2^{1-4}
+\end{align}
+\]</div>
+<p>Then the product can be represented by the exponent <span class="arithmatex">\(1+1-4 = -2\)</span> and the mantissa <span class="arithmatex">\(20\cdot 24 = 480\)</span>:</p>
+<div class="arithmatex">\[
+a\cdot b = 480 \cdot 2^{-2-4} = 7.5.
+\]</div>
+<p>The result is correct, but the mantissa must fit into the <span class="arithmatex">\([0\dots 31]\)</span> range, and <span class="arithmatex">\(480\)</span> is way too big.
+We already know what to do, it is good old normalization (lines 35-37): halve the mantissa and increment the exponent until the mantissa fits.</p>
+<div class="arithmatex">\[
+480 \cdot 2^{-2-4} = 240 \cdot 2^{-1-4} = 120 \cdot 2^{0-4} = 60 \cdot 2^{1-4} = 30 \cdot 2^{2-4}.
+\]</div>
+<p>For addition, one iteration was always enough.
+Here it is not the case: if both <span class="arithmatex">\(a_m\)</span> and <span class="arithmatex">\(b_m\)</span> are in the <span class="arithmatex">\([16\dots 31]\)</span> range, then their product lies between <span class="arithmatex">\(16^2 = 256\)</span> and <span class="arithmatex">\(31^2=961\)</span>, so we need to halve it four or five times.</p>
+<p>As for the overflow, nothing changes with respect to the previous chapter: we have no infinities here, so if the result is too large, it is replaced by the maximum representable value <span class="arithmatex">\(15.5\)</span> (line 39).</p>
+<p>Let us test our implementation:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">float8</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">r</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span> <span class="o">*</span> \
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">t</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.5</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The product is </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">m</span><span class="si">}</span><span class="s1">*2**(</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">e</span><span class="si">}</span><span class="s1">-4) = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="si">}</span><span class="s1">, expected </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>So far, so good:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>The product is 30*2**(2-4) = 7.5, expected 7.5
+</span></code></pre></div>
+<p>As you may have guessed, there is a catch. In fact, there are two of them.</p>
+<h3 id="catch-1-rounding">Catch #1: rounding</h3>
+<p>In the previous chapter I needed <span class="arithmatex">\(2.875^2\)</span> to illustrate <a href="../add/#catastrophic-cancellation">catastrophic cancellation</a>.
+We had no multiplication back then, so I cheated and computed it with native Python floats.
+Let us do it honestly:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">float8</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">r</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.875</span><span class="p">)</span> <span class="o">*</span> \
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.875</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">t</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.875</span> <span class="o">*</span> <span class="mf">2.875</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The product is </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">m</span><span class="si">}</span><span class="s1">*2**(</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">e</span><span class="si">}</span><span class="s1">-4) = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="si">}</span><span class="s1">, expected </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Oops:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>The product is 16*2**(3-4) = 8.0, expected 8.5
+</span></code></pre></div>
+<p>The mantissa of <span class="arithmatex">\(2.875\)</span> is <span class="arithmatex">\(23\)</span>, and <span class="arithmatex">\(23\cdot 23 = 529\)</span>. We halve it five times:</p>
+<div class="arithmatex">\[
+529 \cdot 2^{-2-4} = \frac{529}{2^5} \cdot 2^{3-4} = 16.53125 \cdot 2^{3-4}.
+\]</div>
+<p>Our naïve implementation truncates <span class="arithmatex">\(16.53125\)</span> to <span class="arithmatex">\(16\)</span>, whereas it ought to be rounded to <span class="arithmatex">\(17\)</span>.
+We had the same problem with addition, but there the normalization could lose one bit at most.
+Here we throw away four or five bits, and we do it for (almost) every product.</p>
+<h3 id="catch-2-underflow">Catch #2: underflow</h3>
+<p>Now let us multiply two small numbers, <span class="arithmatex">\(0.125\)</span> and <span class="arithmatex">\(0.34375\)</span>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">float8</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">r</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.125</span><span class="p">)</span> <span class="o">*</span> \
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.34375</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">t</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.125</span> <span class="o">*</span> <span class="mf">0.34375</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The product is </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">m</span><span class="si">}</span><span class="s1">*2**(</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">e</span><span class="si">}</span><span class="s1">-4) = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="si">}</span><span class="s1">, expected </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>The product is 22*2**(-5-4) = 0.04296875, expected 0.046875
+</span></code></pre></div>
+<p>Wait, what? It is easy to check that <span class="arithmatex">\(0.125 \cdot 0.34375\)</span> is <strong>exactly</strong> <span class="arithmatex">\(0.04296875\)</span>.
+Our naïve code is right, and the ground truth is wrong?</p>
+<p>Look at the exponent: <span class="arithmatex">\(-5\)</span> does not belong to the <span class="arithmatex">\([-3\dots 3]\)</span> range.
+This number simply does not exist in <code>Float8</code>, there is no way to store it in 8 bits.
+The closest number that does exist is <span class="arithmatex">\(0.046875\)</span>.</p>
+<p>Addition never had this problem.
+All <code>Float8</code> numbers are multiples of the smallest subnormal number <span class="arithmatex">\(\frac{1}{128}\)</span>, therefore their sums and differences are multiples of <span class="arithmatex">\(\frac{1}{128}\)</span> as well.
+The product of two multiples of <span class="arithmatex">\(\frac{1}{128}\)</span>, however, is a multiple of <span class="arithmatex">\(\frac{1}{16384}\)</span>, and this grid is way too fine for us.</p>
+<h2 id="correct-multiplication">Correct multiplication</h2>
+<p>Both problems have the same cure: we continue to halve the mantissa and to increment the exponent, but this time we do not lose the bits that go off the mantissa.
+We already have the tool for that, the <a href="../add/#guard-round-and-sticky-bits-correct-rounding">guard, round and sticky bits</a>.</p>
+<p>The rounding is exactly the same as for addition, so I have moved it to a separate function <code>round_grs()</code>.
+Here is the complete class with all three operations, the multiplication is in lines 73-87:</p>
+<details class="example">
+<summary>Correct multiplication</summary>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span>
+<span class="normal"><a href="#__codelineno-7-20">20</a></span>
+<span class="normal"><a href="#__codelineno-7-21">21</a></span>
+<span class="normal"><a href="#__codelineno-7-22">22</a></span>
+<span class="normal"><a href="#__codelineno-7-23">23</a></span>
+<span class="normal"><a href="#__codelineno-7-24">24</a></span>
+<span class="normal"><a href="#__codelineno-7-25">25</a></span>
+<span class="normal"><a href="#__codelineno-7-26">26</a></span>
+<span class="normal"><a href="#__codelineno-7-27">27</a></span>
+<span class="normal"><a href="#__codelineno-7-28">28</a></span>
+<span class="normal"><a href="#__codelineno-7-29">29</a></span>
+<span class="normal"><a href="#__codelineno-7-30">30</a></span>
+<span class="normal"><a href="#__codelineno-7-31">31</a></span>
+<span class="normal"><a href="#__codelineno-7-32">32</a></span>
+<span class="normal"><a href="#__codelineno-7-33">33</a></span>
+<span class="normal"><a href="#__codelineno-7-34">34</a></span>
+<span class="normal"><a href="#__codelineno-7-35">35</a></span>
+<span class="normal"><a href="#__codelineno-7-36">36</a></span>
+<span class="normal"><a href="#__codelineno-7-37">37</a></span>
+<span class="normal"><a href="#__codelineno-7-38">38</a></span>
+<span class="normal"><a href="#__codelineno-7-39">39</a></span>
+<span class="normal"><a href="#__codelineno-7-40">40</a></span>
+<span class="normal"><a href="#__codelineno-7-41">41</a></span>
+<span class="normal"><a href="#__codelineno-7-42">42</a></span>
+<span class="normal"><a href="#__codelineno-7-43">43</a></span>
+<span class="normal"><a href="#__codelineno-7-44">44</a></span>
+<span class="normal"><a href="#__codelineno-7-45">45</a></span>
+<span class="normal"><a href="#__codelineno-7-46">46</a></span>
+<span class="normal"><a href="#__codelineno-7-47">47</a></span>
+<span class="normal"><a href="#__codelineno-7-48">48</a></span>
+<span class="normal"><a href="#__codelineno-7-49">49</a></span>
+<span class="normal"><a href="#__codelineno-7-50">50</a></span>
+<span class="normal"><a href="#__codelineno-7-51">51</a></span>
+<span class="normal"><a href="#__codelineno-7-52">52</a></span>
+<span class="normal"><a href="#__codelineno-7-53">53</a></span>
+<span class="normal"><a href="#__codelineno-7-54">54</a></span>
+<span class="normal"><a href="#__codelineno-7-55">55</a></span>
+<span class="normal"><a href="#__codelineno-7-56">56</a></span>
+<span class="normal"><a href="#__codelineno-7-57">57</a></span>
+<span class="normal"><a href="#__codelineno-7-58">58</a></span>
+<span class="normal"><a href="#__codelineno-7-59">59</a></span>
+<span class="normal"><a href="#__codelineno-7-60">60</a></span>
+<span class="normal"><a href="#__codelineno-7-61">61</a></span>
+<span class="normal"><a href="#__codelineno-7-62">62</a></span>
+<span class="normal"><a href="#__codelineno-7-63">63</a></span>
+<span class="normal"><a href="#__codelineno-7-64">64</a></span>
+<span class="normal"><a href="#__codelineno-7-65">65</a></span>
+<span class="normal"><a href="#__codelineno-7-66">66</a></span>
+<span class="normal"><a href="#__codelineno-7-67">67</a></span>
+<span class="normal"><a href="#__codelineno-7-68">68</a></span>
+<span class="normal"><a href="#__codelineno-7-69">69</a></span>
+<span class="normal"><a href="#__codelineno-7-70">70</a></span>
+<span class="normal"><a href="#__codelineno-7-71">71</a></span>
+<span class="normal"><a href="#__codelineno-7-72">72</a></span>
+<span class="normal"><a href="#__codelineno-7-73">73</a></span>
+<span class="normal"><a href="#__codelineno-7-74">74</a></span>
+<span class="normal"><a href="#__codelineno-7-75">75</a></span>
+<span class="normal"><a href="#__codelineno-7-76">76</a></span>
+<span class="normal"><a href="#__codelineno-7-77">77</a></span>
+<span class="normal"><a href="#__codelineno-7-78">78</a></span>
+<span class="normal"><a href="#__codelineno-7-79">79</a></span>
+<span class="normal"><a href="#__codelineno-7-80">80</a></span>
+<span class="normal"><a href="#__codelineno-7-81">81</a></span>
+<span class="normal"><a href="#__codelineno-7-82">82</a></span>
+<span class="normal"><a href="#__codelineno-7-83">83</a></span>
+<span class="normal"><a href="#__codelineno-7-84">84</a></span>
+<span class="normal"><a href="#__codelineno-7-85">85</a></span>
+<span class="normal"><a href="#__codelineno-7-86">86</a></span>
+<span class="normal"><a href="#__codelineno-7-87">87</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Float8</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">s</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a>    <span class="nd">@classmethod</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_uint8</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">uint8</span><span class="p">):</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a>        <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">uint8</span><span class="o">&lt;</span><span class="mi">128</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8"></a>        <span class="n">e</span> <span class="o">=</span> <span class="p">(</span><span class="n">uint8</span> <span class="o">%</span> <span class="mi">128</span><span class="p">)</span> <span class="o">//</span> <span class="mi">16</span> <span class="o">-</span> <span class="mi">4</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9"></a>        <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">uint8</span> <span class="o">%</span> <span class="mi">128</span><span class="p">)</span> <span class="o">%</span>  <span class="mi">16</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10"></a>        <span class="k">if</span> <span class="n">e</span> <span class="o">==</span> <span class="o">-</span><span class="mi">4</span><span class="p">:</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11"></a>            <span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># if subnormal, increment the exponent, the hidden bit = 0</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13"></a>            <span class="n">m</span> <span class="o">+=</span> <span class="mi">16</span> <span class="c1"># if normal, recover the hidden bit = 1</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14"></a>        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15"></a>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__float__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">s</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="o">-</span><span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18"></a>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19"></a>    <span class="nd">@classmethod</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_float</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21"></a>        <span class="n">dist</span> <span class="o">=</span> <span class="p">[</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Float8</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="o">-</span> <span class="nb">abs</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span> <span class="p">]</span> <span class="c1"># distance from |f| to all non-negative Float8</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22"></a>        <span class="n">i</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">j</span> <span class="p">:</span> <span class="n">dist</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>                              <span class="c1"># take the (first) closest</span>
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23"></a>        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">127</span> <span class="ow">and</span> <span class="n">dist</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">dist</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]:</span>                                     <span class="c1"># if tie</span>
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24"></a>            <span class="n">i</span> <span class="o">+=</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">2</span>                                                           <span class="c1"># round to even</span>
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25"></a>        <span class="k">return</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">f</span><span class="o">&gt;=</span><span class="mi">0</span> <span class="k">else</span> <span class="mi">128</span><span class="p">))</span>                       <span class="c1"># do not forget to recover the sign</span>
+</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26"></a>
+</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28"></a>        <span class="k">return</span> <span class="n">Float8</span><span class="p">(</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29"></a>
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30"></a><span class="hll">    <span class="k">def</span><span class="w"> </span><span class="nf">round_grs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                         <span class="c1"># get rid of three extra bits of the mantissa</span>
+</span></span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31"></a><span class="hll">        <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">//</span> <span class="mi">4</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span>                    <span class="c1"># guard bit</span>
+</span></span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32"></a><span class="hll">        <span class="n">r</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span>                    <span class="c1"># round bit</span>
+</span></span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33"></a><span class="hll">        <span class="n">s</span> <span class="o">=</span>  <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">%</span> <span class="mi">2</span>                          <span class="c1"># sticky bit</span>
+</span></span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34"></a><span class="hll">        <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">//=</span> <span class="mi">8</span>
+</span></span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35"></a><span class="hll">
+</span></span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36"></a><span class="hll">        <span class="k">if</span> <span class="n">g</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span> <span class="ow">or</span> <span class="n">s</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">%</span> <span class="mi">2</span><span class="p">):</span>         <span class="c1"># round-to-nearest, even-on-ties</span>
+</span></span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37"></a><span class="hll">            <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span id="__span-7-38"><a id="__codelineno-7-38" name="__codelineno-7-38"></a><span class="hll">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">==</span> <span class="mi">32</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>      <span class="c1"># renormalize if necessary</span>
+</span></span><span id="__span-7-39"><a id="__codelineno-7-39" name="__codelineno-7-39"></a><span class="hll">                <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">//=</span> <span class="mi">2</span>
+</span></span><span id="__span-7-40"><a id="__codelineno-7-40" name="__codelineno-7-40"></a><span class="hll">                <span class="bp">self</span><span class="o">.</span><span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span id="__span-7-41"><a id="__codelineno-7-41" name="__codelineno-7-41"></a><span class="hll">
+</span></span><span id="__span-7-42"><a id="__codelineno-7-42" name="__codelineno-7-42"></a><span class="hll">        <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>                 <span class="c1"># handle overflows (we have no infinities here)</span>
+</span></span><span id="__span-7-43"><a id="__codelineno-7-43" name="__codelineno-7-43"></a>
+</span><span id="__span-7-44"><a id="__codelineno-7-44" name="__codelineno-7-44"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span id="__span-7-45"><a id="__codelineno-7-45" name="__codelineno-7-45"></a>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">other</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</span><span id="__span-7-46"><a id="__codelineno-7-46" name="__codelineno-7-46"></a>        <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">e</span> <span class="o">&lt;</span> <span class="n">b</span><span class="o">.</span><span class="n">e</span><span class="p">:</span>
+</span><span id="__span-7-47"><a id="__codelineno-7-47" name="__codelineno-7-47"></a>            <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>
+</span><span id="__span-7-48"><a id="__codelineno-7-48" name="__codelineno-7-48"></a>
+</span><span id="__span-7-49"><a id="__codelineno-7-49" name="__codelineno-7-49"></a>        <span class="n">a</span><span class="o">.</span><span class="n">m</span> <span class="o">*=</span> <span class="mi">8</span>                                 <span class="c1"># reserve place for GRS bits</span>
+</span><span id="__span-7-50"><a id="__codelineno-7-50" name="__codelineno-7-50"></a>        <span class="n">b</span><span class="o">.</span><span class="n">m</span> <span class="o">*=</span> <span class="mi">8</span>
+</span><span id="__span-7-51"><a id="__codelineno-7-51" name="__codelineno-7-51"></a>        <span class="k">while</span> <span class="n">a</span><span class="o">.</span><span class="n">e</span> <span class="o">&gt;</span> <span class="n">b</span><span class="o">.</span><span class="n">e</span><span class="p">:</span>                         <span class="c1"># align exponents</span>
+</span><span id="__span-7-52"><a id="__codelineno-7-52" name="__codelineno-7-52"></a>            <span class="n">b</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">m</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">m</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span>         <span class="c1"># LSB is sticky</span>
+</span><span id="__span-7-53"><a id="__codelineno-7-53" name="__codelineno-7-53"></a>            <span class="n">b</span><span class="o">.</span><span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-7-54"><a id="__codelineno-7-54" name="__codelineno-7-54"></a>
+</span><span id="__span-7-55"><a id="__codelineno-7-55" name="__codelineno-7-55"></a>        <span class="nb">sum</span> <span class="o">=</span> <span class="n">Float8</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">s</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">m</span> <span class="o">&gt;=</span> <span class="n">b</span><span class="o">.</span><span class="n">m</span> <span class="k">else</span> <span class="n">b</span><span class="o">.</span><span class="n">s</span><span class="p">,</span> <span class="c1"># sign</span>
+</span><span id="__span-7-56"><a id="__codelineno-7-56" name="__codelineno-7-56"></a>                     <span class="n">a</span><span class="o">.</span><span class="n">e</span><span class="p">,</span>                        <span class="c1"># exponent</span>
+</span><span id="__span-7-57"><a id="__codelineno-7-57" name="__codelineno-7-57"></a>                     <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">s</span><span class="o">*</span><span class="n">a</span><span class="o">.</span><span class="n">m</span> <span class="o">+</span> <span class="n">b</span><span class="o">.</span><span class="n">s</span><span class="o">*</span><span class="n">b</span><span class="o">.</span><span class="n">m</span><span class="p">))</span>     <span class="c1"># mantissa</span>
+</span><span id="__span-7-58"><a id="__codelineno-7-58" name="__codelineno-7-58"></a>
+</span><span id="__span-7-59"><a id="__codelineno-7-59" name="__codelineno-7-59"></a>        <span class="k">while</span> <span class="nb">sum</span><span class="o">.</span><span class="n">m</span> <span class="o">&lt;</span> <span class="mi">16</span><span class="o">*</span><span class="mi">8</span> <span class="ow">and</span> <span class="nb">sum</span><span class="o">.</span><span class="n">e</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">3</span><span class="p">:</span>       <span class="c1"># normalize the result</span>
+</span><span id="__span-7-60"><a id="__codelineno-7-60" name="__codelineno-7-60"></a>            <span class="nb">sum</span><span class="o">.</span><span class="n">m</span> <span class="o">*=</span> <span class="mi">2</span>
+</span><span id="__span-7-61"><a id="__codelineno-7-61" name="__codelineno-7-61"></a>            <span class="nb">sum</span><span class="o">.</span><span class="n">e</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span id="__span-7-62"><a id="__codelineno-7-62" name="__codelineno-7-62"></a>
+</span><span id="__span-7-63"><a id="__codelineno-7-63" name="__codelineno-7-63"></a>        <span class="k">while</span> <span class="nb">sum</span><span class="o">.</span><span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">32</span><span class="o">*</span><span class="mi">8</span> <span class="ow">and</span> <span class="nb">sum</span><span class="o">.</span><span class="n">e</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>       <span class="c1"># can't be more than one iteration</span>
+</span><span id="__span-7-64"><a id="__codelineno-7-64" name="__codelineno-7-64"></a>            <span class="nb">sum</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="nb">sum</span><span class="o">.</span><span class="n">m</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="nb">sum</span><span class="o">.</span><span class="n">m</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># do not forget the sticky bit</span>
+</span><span id="__span-7-65"><a id="__codelineno-7-65" name="__codelineno-7-65"></a>            <span class="nb">sum</span><span class="o">.</span><span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-7-66"><a id="__codelineno-7-66" name="__codelineno-7-66"></a>
+</span><span id="__span-7-67"><a id="__codelineno-7-67" name="__codelineno-7-67"></a>        <span class="nb">sum</span><span class="o">.</span><span class="n">round_grs</span><span class="p">()</span>
+</span><span id="__span-7-68"><a id="__codelineno-7-68" name="__codelineno-7-68"></a>        <span class="k">return</span> <span class="nb">sum</span>
+</span><span id="__span-7-69"><a id="__codelineno-7-69" name="__codelineno-7-69"></a>
+</span><span id="__span-7-70"><a id="__codelineno-7-70" name="__codelineno-7-70"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span id="__span-7-71"><a id="__codelineno-7-71" name="__codelineno-7-71"></a>        <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="n">Float8</span><span class="p">(</span><span class="o">-</span><span class="n">other</span><span class="o">.</span><span class="n">s</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">m</span><span class="p">)</span>
+</span><span id="__span-7-72"><a id="__codelineno-7-72" name="__codelineno-7-72"></a>
+</span><span id="__span-7-73"><a id="__codelineno-7-73" name="__codelineno-7-73"></a><span class="hll">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span></span><span id="__span-7-74"><a id="__codelineno-7-74" name="__codelineno-7-74"></a><span class="hll">        <span class="n">prod</span> <span class="o">=</span> <span class="n">Float8</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">s</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">s</span><span class="p">,</span>           <span class="c1"># sign</span>
+</span></span><span id="__span-7-75"><a id="__codelineno-7-75" name="__codelineno-7-75"></a><span class="hll">                      <span class="bp">self</span><span class="o">.</span><span class="n">e</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">e</span> <span class="o">-</span> <span class="mi">4</span><span class="p">,</span>       <span class="c1"># exponent</span>
+</span></span><span id="__span-7-76"><a id="__codelineno-7-76" name="__codelineno-7-76"></a><span class="hll">                      <span class="bp">self</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>       <span class="c1"># mantissa, reserve place for GRS bits</span>
+</span></span><span id="__span-7-77"><a id="__codelineno-7-77" name="__codelineno-7-77"></a><span class="hll">
+</span></span><span id="__span-7-78"><a id="__codelineno-7-78" name="__codelineno-7-78"></a><span class="hll">        <span class="k">while</span> <span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">32</span><span class="o">*</span><span class="mi">8</span> <span class="ow">and</span> <span class="n">prod</span><span class="o">.</span><span class="n">e</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>      <span class="c1"># normalize the result</span>
+</span></span><span id="__span-7-79"><a id="__codelineno-7-79" name="__codelineno-7-79"></a><span class="hll">            <span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># LSB is sticky</span>
+</span></span><span id="__span-7-80"><a id="__codelineno-7-80" name="__codelineno-7-80"></a><span class="hll">            <span class="n">prod</span><span class="o">.</span><span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span id="__span-7-81"><a id="__codelineno-7-81" name="__codelineno-7-81"></a><span class="hll">
+</span></span><span id="__span-7-82"><a id="__codelineno-7-82" name="__codelineno-7-82"></a><span class="hll">        <span class="k">while</span> <span class="n">prod</span><span class="o">.</span><span class="n">e</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">3</span><span class="p">:</span>                        <span class="c1"># the exponent is too small, the result is subnormal</span>
+</span></span><span id="__span-7-83"><a id="__codelineno-7-83" name="__codelineno-7-83"></a><span class="hll">            <span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">prod</span><span class="o">.</span><span class="n">m</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span>
+</span></span><span id="__span-7-84"><a id="__codelineno-7-84" name="__codelineno-7-84"></a><span class="hll">            <span class="n">prod</span><span class="o">.</span><span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span id="__span-7-85"><a id="__codelineno-7-85" name="__codelineno-7-85"></a><span class="hll">
+</span></span><span id="__span-7-86"><a id="__codelineno-7-86" name="__codelineno-7-86"></a><span class="hll">        <span class="n">prod</span><span class="o">.</span><span class="n">round_grs</span><span class="p">()</span>
+</span></span><span id="__span-7-87"><a id="__codelineno-7-87" name="__codelineno-7-87"></a><span class="hll">        <span class="k">return</span> <span class="n">prod</span>
+</span></span></code></pre></div></td></tr></table></div>
+</details>
+<ul>
+<li>As before, I reserve three extra bits of precision (line 76).</li>
+<li>The first loop (lines 78-80) normalizes the mantissa. Nothing new here, just do not forget that the LSB is sticky.</li>
+<li>The second loop (lines 82-84) is the cure for the underflow: if the exponent is still too small, we continue to halve the mantissa until the exponent is back in the range.
+  The mantissa may drop below <span class="arithmatex">\(16\)</span>, and it means that the result is a subnormal number.</li>
+<li>Finally, we round the result (line 86).</li>
+</ul>
+<p>Let us check by hand both problematic examples. We start with <span class="arithmatex">\(2.875^2\)</span>.
+The product of the mantissas is <span class="arithmatex">\(529 = 1000010001_2\)</span>.
+The five upper bits form the mantissa, and the five lower bits are squeezed into three GRS bits:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>529 =  1 0 0 0 0   1   0   0 0 1
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>       mantissa    g   r   s = 0 or 0 or 1
+</span></code></pre></div>
+<p>The mantissa is equal to <span class="arithmatex">\(16\)</span>.
+Since both the guard bit and the sticky bit are set, the fractional part is greater than <span class="arithmatex">\(0.5\)</span>, and we round the mantissa up:</p>
+<div class="arithmatex">\[
+2.875^2 = 16.53125 \cdot 2^{3-4} \approx 17\cdot 2^{3-4} = 8.5.
+\]</div>
+<p>Note how important the stickiness is.
+If we simply dropped the two last bits of <span class="arithmatex">\(529\)</span>, then we would have <span class="arithmatex">\(g=1\)</span>, <span class="arithmatex">\(r=0\)</span>, <span class="arithmatex">\(s=0\)</span>.
+It looks like a tie, and the tie is rounded to even, i.e. down to <span class="arithmatex">\(16\)</span>.
+We would be back to the wrong answer!</p>
+<p>The second example is <span class="arithmatex">\(0.125 \cdot 0.34375\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align}
+a &amp;= 0.125 = 16\cdot 2^{-3-4}\\
+b &amp;= 0.34375 = 22\cdot 2^{-2-4}\\
+a\cdot b &amp;= 352 \cdot 2^{-9-4}
+\end{align}
+\]</div>
+<p>The smallest exponent we can store is <span class="arithmatex">\(-3\)</span>, therefore we need to halve the mantissa six times:</p>
+<div class="arithmatex">\[
+352 \cdot 2^{-9-4} = \frac{352}{2^6} \cdot 2^{-3-4} = 5.5 \cdot 2^{-3-4} \approx 6 \cdot 2^{-3-4} = 0.046875.
+\]</div>
+<p>This time it is a real tie, and <span class="arithmatex">\(5.5\)</span> is rounded to the even number <span class="arithmatex">\(6\)</span>.
+This behaviour is called <strong>gradual underflow</strong>: the closer we are to zero, the fewer significant bits we have, and the tiniest products vanish completely.</p>
+<details class="tip">
+<summary>Fun fact</summary>
+<p>In floating point, <code>x*y == 0</code> does not mean that <code>x</code> or <code>y</code> is zero, try to multiply <span class="arithmatex">\(\frac{1}{128}\)</span> by itself.
+On the other hand, <code>x-y == 0</code> does mean that <code>x == y</code>. This is precisely what subnormal numbers are good for:
+without them, the difference of two close numbers could be too small to be represented.</p>
+</details>
+<p>The beauty of 8-bit numbers is that there are only <span class="arithmatex">\(256 \cdot 256 = 65536\)</span> possible products, so we can afford to check them <strong>all</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">float8</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">errors</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">t</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="n">errors</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">b</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="s1">'errors'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Be patient, it takes a few seconds:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>0 errors
+</span></code></pre></div>
+<p>Just for reference, the naïve implementation fails <span class="arithmatex">\(25652\)</span> times.</p>
+<h3 id="homework-assignment-1">Homework assignment #1</h3>
+<p>In the previous chapter, we needed three extra bits to round a sum correctly.
+For multiplication, two bits are enough: guard and sticky.
+Modify the code, run the exhaustive test again, and explain why it works.</p>
+<details class="question">
+<summary>Spoiler alert</summary>
+<p>Addition needs the third bit because the normalization can shift the mantissa <em>left</em>: the guard bit becomes a part of the mantissa, and the round bit takes its place.
+Our multiplication shifts the mantissa only to the right, so the guard bit stays where it is.
+It tells us whether the fractional part is at least <span class="arithmatex">\(0.5\)</span>, and the sticky bit tells us whether there is anything else.
+I keep all three bits only to share <code>round_grs()</code> with addition.</p>
+</details>
+<h2 id="24-bit-mantissas-and-32-bit-integers">24-bit mantissas and 32-bit integers</h2>
+<p>It is time for the bad news.
+Python integers are unlimited, so I wrote <code>self.m * other.m</code> without a second thought.
+A real <code>float</code> has a 24-bit mantissa, therefore the product of two mantissas has up to 48 bits.
+If we multiply two <code>uint32_t</code> variables in C++, the compiler will not even complain.
+It will silently drop the 16 upper bits of the product, i.e. the most important ones.</p>
+<details class="question">
+<summary>Why not <code>uint64_t</code>?</summary>
+<p>Any sane person would use it here.
+However, the goal of TinyFloat is to be portable to platforms that have nothing but 32-bit integers, and <a href="../../tinycompiler/">my own compiler</a> is one of them.</p>
+</details>
+<h3 id="back-to-primary-school">Back to primary school</h3>
+<p>We have already used <a href="../print/#column-addition">column addition</a> to print floats.
+Let us continue with the primary school program, the next topic is long multiplication.
+Say, I want to multiply <span class="arithmatex">\(47\)</span> by <span class="arithmatex">\(86\)</span>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>        4 7
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>      × 8 6
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>      -----
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>        4 2     7 * 6
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>      2 4       4 * 6
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>      5 6       7 * 8
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    3 2         4 * 8
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    -------
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    4 0 4 2
+</span></code></pre></div>
+<p>Here I only multiply one-digit numbers, and their products have two digits at most.
+Then I put them into the right columns and sum everything up.</p>
+<p>Now, imagine that I do not have enough room to store <span class="arithmatex">\(4042\)</span> in one variable.
+Instead, I want to have two variables: the upper half <span class="arithmatex">\(40\)</span> and the lower half <span class="arithmatex">\(42\)</span>.
+To do so, let us cut all the partial products along the same vertical line between the second and the third column: <span class="arithmatex">\(24\)</span> is split into <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(4\)</span>, and <span class="arithmatex">\(56\)</span> is split into <span class="arithmatex">\(5\)</span> and <span class="arithmatex">\(6\)</span>.
+Everything to the right of the line goes to the lower half, everything to the left goes to the upper half:</p>
+<div class="arithmatex">\[
+\begin{align}
+\text{lower half:}\quad &amp; 42 + (4 + 6)\cdot 10 = 142\\
+\text{upper half:}\quad &amp; 32 + 2 + 5 = 39
+\end{align}
+\]</div>
+<p>The lower half must have two digits, but it has three. No problem, we keep <span class="arithmatex">\(42\)</span> and carry <span class="arithmatex">\(1\)</span> to the upper half.
+It gives us <span class="arithmatex">\(40\)</span> and <span class="arithmatex">\(42\)</span>, as it should.</p>
+<h3 id="digits-in-base-4096">Digits in base 4096</h3>
+<p>TinyFloat does exactly the same thing, only the digits are a bit larger.
+We can see a 24-bit mantissa as a number with two digits in base <span class="arithmatex">\(2^{12} = 4096\)</span>.
+Let us denote by <span class="arithmatex">\(h(n)\)</span> and <span class="arithmatex">\(l(n)\)</span> the upper and the lower digit of a number <span class="arithmatex">\(n\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align}
+h(n) &amp;:= \left\lfloor\frac{n}{2^{12}}\right\rfloor \\
+l(n) &amp;:= n \bmod 2^{12}
+\end{align}
+\]</div>
+<p>Then our mantissas can be written as</p>
+<div class="arithmatex">\[
+\begin{align}
+a_m &amp;=  h(a_m)\cdot 2^{12} + l(a_m) \\
+b_m &amp;=  h(b_m)\cdot 2^{12} + l(b_m)
+\end{align}
+\]</div>
+<p>We need four partial products:</p>
+<div class="arithmatex">\[
+\begin{align}
+\mathtt{lolo} &amp;:= l(a_m)\cdot l(b_m) \\
+\mathtt{hilo} &amp;:= h(a_m)\cdot l(b_m) \\
+\mathtt{lohi} &amp;:= l(a_m)\cdot h(b_m) \\
+\mathtt{hihi} &amp;:= h(a_m)\cdot h(b_m)
+\end{align}
+\]</div>
+<p>Each of them is a product of two 12-bit numbers, so it has at most 24 bits.
+Let us expand the product of the mantissas, and then cut <code>hilo</code> and <code>lohi</code> in halves, just like we did with <span class="arithmatex">\(24\)</span> and <span class="arithmatex">\(56\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align}
+a_m b_m &amp;= \mathtt{hihi}\cdot 2^{24} + (\mathtt{hilo} + \mathtt{lohi})\cdot 2^{12} + \mathtt{lolo} \\
+&amp;= \underbrace{\Big( \mathtt{hihi} + h(\mathtt{hilo}) + h(\mathtt{lohi}) \Big)}_{\text{upper half}} \cdot\, 2^{24} +
+\underbrace{\mathtt{lolo} + \Big( l(\mathtt{hilo}) + l(\mathtt{lohi})\Big)\cdot 2^{12}}_{\text{lower half}}
+\end{align}
+\]</div>
+<p>It is easier to see it in a picture, compare it with <span class="arithmatex">\(47\cdot 86\)</span>.
+In the code, the upper and the lower halves are called <code>mantissa</code> and <code>mantissa_low</code>:</p>
+<p><img alt="Long multiplication in base 4096: the partial products are cut into the upper and the lower halves of the result" src="long-multiplication.svg" /></p>
+<p>You can find the C++ code of the multiplication in the <a href="https://github.com/ssloy/tinyfloat/blob/011be705d8ee944d747a4878f5a62f258361177b/tinyfloat.cpp#L178-L226">TinyFloat repository</a>.</p>
+<h3 id="homework-assignment-2">Homework assignment #2</h3>
+<p>Compare the C++ code with our <code>__mul__()</code>. Two details may look surprising:</p>
+<ul>
+<li>the exponent is computed as <code>a.exponent + b.exponent + 1</code>,</li>
+<li>and there is a loop that <strong>doubles</strong> the mantissa, while in Python we only halve it.</li>
+</ul>
+<p>Where do they come from?</p>
+<details class="question">
+<summary>Spoiler alert</summary>
+<p>In both cases, the reason is that we keep only the upper half of the product, i.e. we halve the mantissa 24 times at once.
+A real <code>float</code> has 23 bits after the binary point, so the exponent of the full product is <span class="arithmatex">\(a_e+b_e-23\)</span>, and 24 halvings turn it into <span class="arithmatex">\(a_e+b_e-23+24 = a_e+b_e+1\)</span>.
+However, 24 halvings can be one too many: <span class="arithmatex">\(2^{23}\cdot 2^{23} = 2^{46}\)</span>, and its upper half <span class="arithmatex">\(2^{22}\)</span> has only 23 bits.
+The loop makes a step back and recovers the missing bit from <code>mantissa_low</code>. Subnormal numbers may require more than one step.</p>
+</details>
+<h2 id="numerical-errors">Numerical errors</h2>
+<h3 id="subtract-first-multiply-later">Subtract first, multiply later</h3>
+<p>In the previous chapter I claimed that <span class="arithmatex">\((a+b)(a-b)\)</span> is a better way to compute <span class="arithmatex">\(a^2-b^2\)</span>.
+At last we have all the operations to check it in <code>Float8</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">float8</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.875</span><span class="p">)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">2.75</span><span class="p">)</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'a*a - b*b:</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span>   <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="o">*</span><span class="n">b</span><span class="p">))</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'(a+b)*(a-b):</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="nb">float</span><span class="p">((</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)))</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'True value:</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span>  <span class="mf">2.875</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">2.75</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>a*a - b*b:       1.0
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>(a+b)*(a-b):     0.6875
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>True value:      0.703125
+</span></code></pre></div>
+<p>Why is the second formula so much better?
+It turns out that multiplication, unlike subtraction, does not blow up errors.
+Suppose that instead of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> we have slightly wrong values <span class="arithmatex">\(a(1+\varepsilon_a)\)</span> and <span class="arithmatex">\(b(1+\varepsilon_b)\)</span>, where <span class="arithmatex">\(\varepsilon_a\)</span> and <span class="arithmatex">\(\varepsilon_b\)</span> are small relative errors. Then</p>
+<div class="arithmatex">\[
+a(1+\varepsilon_a) \cdot b(1+\varepsilon_b) \approx a b\cdot (1 + \varepsilon_a + \varepsilon_b).
+\]</div>
+<p>The relative errors simply add up.
+The rounding of the product adds its own error, but it is at most <span class="arithmatex">\(\frac{1}{32}\approx 3\%\)</span> for <code>Float8</code>, and <span class="arithmatex">\(2^{-24}\approx 6\cdot 10^{-8}\)</span> for a real <code>float</code> (as long as the result is normal).</p>
+<p>In the first formula, we round the squares, and then the subtraction blows up these small errors.
+In the second formula, we subtract the numbers while they are still exact.
+The sum <span class="arithmatex">\(a+b=5.625\)</span> is rounded to <span class="arithmatex">\(5.5\)</span>, which is a <span class="arithmatex">\(2\%\)</span> error, and it is still a <span class="arithmatex">\(2\%\)</span> error after the multiplication.</p>
+<h3 id="mind-the-range">Mind the range</h3>
+<p>The real danger is elsewhere. We add up the exponents, so it is very easy to get out of the range of representable numbers.
+Let us multiply <span class="arithmatex">\(8\)</span>, <span class="arithmatex">\(8\)</span> and <span class="arithmatex">\(0.125\)</span> in two different ways:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">float8</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">a</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">b</span> <span class="o">=</span> <span class="n">Float8</span><span class="o">.</span><span class="n">from_float</span><span class="p">(</span><span class="mf">0.125</span><span class="p">)</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">a</span><span class="o">*</span><span class="n">a</span><span class="p">)</span><span class="o">*</span><span class="n">b</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">b</span><span class="p">)))</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>1.9375 8.0
+</span></code></pre></div>
+<p>The true answer is <span class="arithmatex">\(8\)</span>.
+In the first case, however, the intermediate result <span class="arithmatex">\(64\)</span> is too large for <code>Float8</code>, and it is replaced by the maximum representable value <span class="arithmatex">\(15.5\)</span>.
+With real floats it would be infinity.
+So, floating-point multiplication is commutative, but it is not associative.</p>
+<p>It is not only a problem of toy numbers.
+Let us say that we want to compute the length of a vector <span class="arithmatex">\(\sqrt{x^2 + y^2}\)</span> for <span class="arithmatex">\(x = y = 10^{20}\)</span>.
+The length is a perfectly ordinary <code>float</code>, but <span class="arithmatex">\(x^2 = 10^{40}\)</span> is not: the largest <code>float</code> is about <span class="arithmatex">\(3.4\cdot 10^{38}\)</span>.
+This is why the standard C library has the <code>hypot()</code> function, which takes care of the intermediate results.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Conceptually, floating-point multiplication is very simple: multiply the signs, multiply the mantissas, add the exponents.
+All the difficulties come from the fact that the result does not fit:</p>
+<ul>
+<li>the product is twice as long as a mantissa, so almost every multiplication needs rounding,</li>
+<li>it does not even fit into a 32-bit integer, so we compute it in two halves,</li>
+<li>and the exponent can get out of the range on both sides.</li>
+</ul>
+<p>The rest we got for free from the previous chapter.</p>
+<p>Next time we will talk about division.
+A product is twice as long as its operands, but a quotient can be infinitely long, so we will have to decide when to stop.
+Stay tuned!</p>
+<hr/>
+<h3>Comments</h3>
+<script src="https://giscus.app/client.js"
+        data-repo="ssloy/ssloy.github.io"
+        data-repo-id="R_kgDOLIjENg"
+        data-category="General"
+        data-category-id="DIC_kwDOLIjENs4CnFkC"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.code.annotate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

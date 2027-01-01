@@ -1,0 +1,2894 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ssloy.github.io/strange/td4/kit/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../computer/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Build the kit - Playing with code</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-7F81P6F3D0"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-7F81P6F3D0",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-7F81P6F3D0",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#build-the-kit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Playing with code" class="md-header__button md-logo" aria-label="Playing with code" data-md-component="logo">
+      
+  <img src="../../../haqreu-plate.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Playing with code
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Build the kit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Playing with code" class="md-nav__button md-logo" aria-label="Playing with code" data-md-component="logo">
+      
+  <img src="../../../haqreu-plate.png" alt="logo">
+
+    </a>
+    Playing with code
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinyrenderer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinyrenderer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/bresenham/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bresenham’s line drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/rasterization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triangle rasterization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/barycentric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Barycentric coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/z-buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hidden faces removal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/camera-naive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive camera handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Better camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/shading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/textures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More data!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/tangent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tangent space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/shadow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadow mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/ssao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient occlusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/toon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bonus: toon shading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyrenderer/afterword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afterword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinycompiler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinycompiler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/ast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstract syntax trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/sly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLY: lexer and parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/symtable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Symbol tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Displays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/lexer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DIY lexer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DIY parser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinycompiler/afterword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afterword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinyoptimizer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinyoptimizer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyoptimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyoptimizer/mem2reg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mem2reg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tinyfloat
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tinyfloat
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyfloat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyfloat/computers-and-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computers and Numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyfloat/print/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printing floats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyfloat/add/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addition and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyfloat/mul/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiplication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tinyfloat/div/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Division
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The banana tossing project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The banana tossing project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/euler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Counts Seconds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Buys a Better Watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/ground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Misses the Ground
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Learns from its mistakes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/target/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Hits a Target
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/max-range/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Throws Farther
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/least-effort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Lazy Ape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/wind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Jungle Is Windy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/inverse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ape Learns the Jungle Laws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../banana/rk2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Between Two Seconds, Things Happen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    strange things
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    strange things
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD4, a 4-bit computer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TD4, a 4-bit computer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the kit
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#surface-mount-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surface-mount components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Surface-mount components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LEDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#micro-usb-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Micro-USB connector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smoke test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resistors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resistors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diodes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ic-sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IC sockets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switches-buttons-and-capacitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switches, buttons and capacitors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handling-the-chips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling the chips
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#second-smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Second smoke test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chips
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hello-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hello world
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meet the computer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mystery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The missing instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From python to assembly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../optimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimizing compiler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subroutines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subroutines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../afterword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afterword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cursed-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cursed fire or #define black magic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../earnshaw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mendocino motor and Earnshaw's theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#surface-mount-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surface-mount components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Surface-mount components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LEDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#micro-usb-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Micro-USB connector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smoke test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resistors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resistors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diodes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ic-sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IC sockets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switches-buttons-and-capacitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switches, buttons and capacitors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handling-the-chips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling the chips
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#second-smoke-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Second smoke test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chips
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hello-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hello world
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="build-the-kit">Build the kit</h1>
+<p>Before we can program the computer, we need to build it.
+There are many variants of TD4 out there.
+Here I describe the board made by MuseLab v1.3; the schematic and the list of components can be found in its <a href="https://github.com/wuxx/TD4-4BIT-CPU">GitHub repository</a>.</p>
+<p>You do not need any background in electronics for this kit, a programmer will be quite all right with it.
+My 12-year-old has assembled it just fine.
+I helped along the way, especially with the surface-mount components, so here are a few tips for those who are not proficient in electronics.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>a regular soldering iron with a fine tip, thin solder, and some flux, preferably a mild one that you do not need to wash off. If you do not have any, a thin rosin-core solder wire will do;</li>
+<li>tweezers and small side cutters;</li>
+<li>a multimeter, even the cheapest one;</li>
+<li>a micro-USB cable and a wall charger;</li>
+<li>desoldering wick, because everyone makes mistakes.</li>
+</ul>
+<p>The general rule is <strong>the lowest components first</strong>.
+When you flip the board to solder, it lies flat on the table and holds the components in place.
+If you start with the tall ones, everything else will be falling out.</p>
+<h2 id="surface-mount-components">Surface-mount components</h2>
+<p>There are only five of them, four LEDs and the micro-USB connector:</p>
+<p><img alt="" src="smd-1.jpg" /></p>
+<p>I recommend to solder them first.
+It is crucial to get them right, and other components would only get in the way.
+Surface mount sounds scary, but these parts are big enough for a regular soldering iron, there is no need for a hot air gun and solder paste.</p>
+<h3 id="leds">LEDs</h3>
+<p>An LED is a diode: the current flows only in one direction, so <strong>the polarity matters</strong>.
+The tiny markings are not very reliable, but it is easy to check with a multimeter.
+Put it in the diode test mode, and touch both ends of the LED with the probes.
+If nothing happens, swap the probes.
+When the LED glows, the red probe is on the anode (+), and the black one is on the cathode (-).
+On the board, the cathode goes to the <strong>bottom</strong>, towards the labels <code>b3</code>, <code>b2</code>, <code>b1</code> and <code>b0</code>.
+It is the direction where the little triangles on the silkscreen point.</p>
+<p>To solder an LED, put a bit of solder on <em>one</em> pad only.
+Hold the LED with the tweezers, melt this solder, and slide the LED in place.
+Check that it is straight, then solder the other end.</p>
+<h3 id="micro-usb-connector">Micro-USB connector</h3>
+<p>This is the trickiest part of the whole kit, but there is good news.
+The connector has five tiny pins, and we only need the two outermost ones: 5V and ground.
+The three in the middle are not connected to anything on this board, so do not panic if they are not perfect.</p>
+<ol>
+<li>Put some flux on the pads, and place the connector. It sits just fine in its place, no need to fix it.</li>
+<li>Solder the pins. Take very little solder; if you make a bridge, add flux and remove the excess with the wick.</li>
+<li>Put the multimeter in the continuity mode, and touch the two pads labeled <code>GND</code> and <code>5V</code>. It must <em>not</em> beep. If it does, there is a short circuit, look for a bridge between the pins.</li>
+<li>Only when everything is fine, solder the metal tabs of the shell, and be generous here. They hold the connector when you plug the cable, the tiny pins can not do it.</li>
+</ol>
+<p>Do not be tempted to start with the shell.
+Once it is soldered, the connector is very hard to remove, so if you discover an error in the pins, you are in trouble.</p>
+<h2 id="smoke-test">Smoke test</h2>
+<p>It is time to check our work, before the board gets crowded.
+First, without power. Check once again that there is no short circuit between <code>GND</code> and <code>5V</code>, the shell might have changed something.
+Then plug the cable.I prefer a wall charger over a computer: if something is wrong, I would rather fry a charger than a USB port.
+Measure the voltage between two pads of any chip, for example, the pins 24 (top right) and 12 (bottom left) of <code>U13</code>.
+It must be close to 5 volts:</p>
+<p><img alt="" src="smd-2.jpg" /></p>
+<p>Finally, test the LEDs.
+Take a 1K resistor from the kit.
+Put one lead in the bottom left hole of <code>U12</code>, this is 5V, and touch with the other one the bottom holes of <code>R12</code>, <code>R13</code>, <code>R14</code> and <code>R15</code>, one after another:</p>
+<p><img alt="" src="smd-3.jpg" /></p>
+<p>All four LEDs must light up.
+If one does not, it is either badly soldered or reversed, and now is the best moment to fix it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never connect an LED to 5V directly, without a resistor. It will shine very brightly, but only once.</p>
+</div>
+<p>Unplug the cable before you continue, and never solder a board that is powered.</p>
+<h2 id="resistors">Resistors</h2>
+<p>Now the easy part, through-hole components.
+Resistors have no polarity, they can be soldered in any direction.
+There are 27 of them, and here is which one goes where:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Reference</th>
+<th style="text-align: left;">Value</th>
+<th style="text-align: center;">Quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">R1, R4, R9, R12-19</td>
+<td style="text-align: left;">1K</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2, R7, R8</td>
+<td style="text-align: left;">100K</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3, R20-27</td>
+<td style="text-align: left;">10K</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr>
+<td style="text-align: left;">R5</td>
+<td style="text-align: left;">3K3</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">R6</td>
+<td style="text-align: left;">33K</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">R10, R11</td>
+<td style="text-align: left;">100R</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p>The color bands are hard to read, so do not guess, measure every resistor with the multimeter.
+To bend a lead, grab it with the tweezers near the body of the component, and bend the free part.
+If you bend it right at the body, all the stress goes to the component, and it may crack.
+Insert the resistor, flip the board, solder, cut the leads:</p>
+<p><img alt="" src="resistors.jpg" /></p>
+<p>A good joint is small, shiny, and looks like a volcano, not like a ball.
+Heat the pad and the lead together, and bring the solder to them, not to the tip of the iron.</p>
+<h2 id="diodes">Diodes</h2>
+<p>Take a deep breath: there are 128 of them, one for each bit of the program memory.
+The technique is the same, and it is pretty art-therapeutic.
+This time the polarity matters: the black band goes towards the top of the board.
+There is a thick white line on the silkscreen at the same side.</p>
+<p><img alt="" src="diodes.jpg" /></p>
+<p>Do it in batches.
+Insert 8 or 16 diodes, check that all the bands look up, flip the board, and solder.
+Count every pad aloud while soldering; it is very easy to miss some otherwise.
+It is nice to catch a rhythm, 1 to 2 seconds per pad is a good one.
+A programmer will appreciate the total: 256 pads.</p>
+<details class="tip">
+<summary>Test the diodes before going further</summary>
+<p>It takes five minutes, and it can save you an evening.
+Put the multimeter in the diode test mode.
+In each group of eight, the band sides are all connected together.
+So, put the black probe on any of the upper pads, and touch the eight lower pads with the red one.
+Each time you must see about 0.6 V.
+If there is nothing, the diode is reversed or there is a bad joint.</p>
+<p>Do it now: later the switches will get in the way.</p>
+</details>
+<h2 id="ic-sockets">IC sockets</h2>
+<p>The chips are not soldered directly, they go into sockets.
+A socket has a notch on one side, it shows the orientation of the future chip.
+Electrically the socket works in both directions, but do respect the silkscreen, you will thank yourself later.</p>
+<div class="admonition warning">
+<p class="admonition-title">The notches do not all look in the same direction</p>
+</div>
+<p><code>U13</code>: to the top, <code>U2</code>: to the left, all others: to the bottom.</p>
+<p><img alt="" src="ic-sockets.jpg" /></p>
+<p>Solder two opposite corners first, then check that the socket sits flat on the board.
+If it does not, press it with a finger while reheating the corner (not the one you are touching!).
+Then solder the rest of the pins.</p>
+<h2 id="switches-buttons-and-capacitors">Switches, buttons and capacitors</h2>
+<p><img alt="" src="switches.jpg" /></p>
+<ul>
+<li>Blue DIP switches: <code>ON</code> is at the top, and the switch number 1 is on the left.</li>
+<li>Red DIP switch: it is mounted upside down, <code>ON</code> is at the bottom. It is not a mistake, look at the silkscreen.</li>
+<li>Buttons and slide switches: no polarity here, they simply fit in the holes.</li>
+<li>Capacitors: all three are 10uF, and the polarity matters. The longer lead is the plus, and the stripe on the body marks the minus. The plus is on the right for <code>C1</code>, and at the bottom for <code>C2</code> and <code>C3</code>; it is marked on the board.</li>
+</ul>
+<p>As with the sockets, solder two corners of a switch first, and check that it is flat.
+Do not heat the pins for too long, the plastic inside melts easily.</p>
+<h2 id="handling-the-chips">Handling the chips</h2>
+<p>Up to now it was hard to break anything.
+The chips are more delicate, so a few words before we take the first one.</p>
+<div class="admonition warning">
+<p class="admonition-title">Take off your Christmas pullover</p>
+<p>Wool and synthetics on a dry winter day are a perfect generator of static electricity.
+A spark that you do not even feel can kill a chip.</p>
+<p>Take the pullover off <em>before</em> you start, and not next to the board: this is precisely the moment when the sparks fly. A cotton T-shirt is the best choice.
+Touch something metallic and grounded, like the bare metal of a radiator or of a water tap, before you take a chip. Do it again each time you come back to the table, especially if you walk on a carpet.
+Leave the chips in their packaging until the very last moment.
+Hold a chip by its plastic body, not by the legs.</p>
+<p>No need to be paranoid, these chips have some protection inside. But the precautions are free, and the spare chips are not.</p>
+</div>
+<p>Unplug the cable each time you install or remove a chip. Match the notches: a reversed chip dies quickly.
+The legs of a new chip are too wide for the socket, so put the chip on its side on the table, and gently press to bend the whole row at once.
+Check all the legs before you push, it is easy to fold one under the chip.</p>
+<h2 id="second-smoke-test">Second smoke test</h2>
+<p>Before installing all the chips, let us be sure that we will not fry them.</p>
+<ol>
+<li>Without power, check again that there is no short circuit between <code>GND</code> and <code>5V</code>.</li>
+<li>Plug the cable, and measure the voltage on every socket. If you look at a socket with the notch up, 5V is at the top right corner, and the ground is at the bottom left one.</li>
+</ol>
+<p>Now unplug the cable, and install one chip only, <code>U2</code>.
+It generates the clock and the reset signals, and we can test it alone.
+Choose <code>1HZ</code> and <code>normal</code> with the slide switches, and plug the cable.
+Put the black probe on <code>GND</code>, and the red one on the socket of <code>U3</code>, whose notch is at the bottom, so its pin 1 is at the bottom right:</p>
+<ul>
+<li>Pin 2 is the clock. The voltage must jump between 0 and 5 V, about once per second. This is the heartbeat of our computer!</li>
+<li>Pin 1 is the reset. It must be 5 V, and fall to 0 if you hold the <code>RST</code> button for a second or two.</li>
+</ul>
+<h2 id="chips">Chips</h2>
+<p>Unplug the cable, and install all the others:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Reference</th>
+<th style="text-align: left;">Part</th>
+<th style="text-align: center;">Pins</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">U1</td>
+<td style="text-align: left;">74HC74</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Dual D-Type Flip-flop</td>
+</tr>
+<tr>
+<td style="text-align: left;">U2</td>
+<td style="text-align: left;">74HC14</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Hex Schmitt Trigger Inverter</td>
+</tr>
+<tr>
+<td style="text-align: left;">U3, U4, U5, U6</td>
+<td style="text-align: left;">74HC161</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">4-bit Synchronous Binary Counter</td>
+</tr>
+<tr>
+<td style="text-align: left;">U7, U8</td>
+<td style="text-align: left;">74HC153</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">Dual 4-Line to 1-Line Data Selector/Multiplexer</td>
+</tr>
+<tr>
+<td style="text-align: left;">U9</td>
+<td style="text-align: left;">74HC283</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">4-Bit Binary Full Adder with Fast Carry</td>
+</tr>
+<tr>
+<td style="text-align: left;">U10</td>
+<td style="text-align: left;">74HC32</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Quad 2-Input Positive OR Gate</td>
+</tr>
+<tr>
+<td style="text-align: left;">U11</td>
+<td style="text-align: left;">74HC10</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Three 3-Input Positive NAND Gate</td>
+</tr>
+<tr>
+<td style="text-align: left;">U12</td>
+<td style="text-align: left;">74HC540</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">Octal Buffer and Line Driver with Tri-State Outputs</td>
+</tr>
+<tr>
+<td style="text-align: left;">U13</td>
+<td style="text-align: left;">74HC154</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;">4-Line to 16-Line Decoder/Demultiplexer</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="ic.jpg" /></p>
+<p>Many chips look the same and fit in the wrong socket, so read the markings.
+Do not worry about the letters around the number: <code>SN74HC161N</code> is a 74HC161.</p>
+<h2 id="hello-world">Hello world</h2>
+<p>Moment of truth, let us make our computer count!
+Set the blue switches, here <code>1</code> means <code>ON</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Block</th>
+<th style="text-align: center;">Switches 1 to 8</th>
+<th style="text-align: center;">Block</th>
+<th style="text-align: center;">Switches 1 to 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>0000 1101</code></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"><code>0001 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>1000 1101</code></td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><code>1001 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><code>0100 1101</code></td>
+<td style="text-align: center;">a</td>
+<td style="text-align: center;"><code>0101 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>1100 1101</code></td>
+<td style="text-align: center;">b</td>
+<td style="text-align: center;"><code>1101 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><code>0010 1101</code></td>
+<td style="text-align: center;">c</td>
+<td style="text-align: center;"><code>0011 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>1010 1101</code></td>
+<td style="text-align: center;">d</td>
+<td style="text-align: center;"><code>1011 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><code>0110 1101</code></td>
+<td style="text-align: center;">e</td>
+<td style="text-align: center;"><code>0111 1101</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><code>1110 1101</code></td>
+<td style="text-align: center;">f</td>
+<td style="text-align: center;"><code>1111 1101</code></td>
+</tr>
+</tbody>
+</table>
+<p>It looks tedious, but there is a pattern.
+The switches 5, 6 and 8 are on in every block, and 7 is always off: it means "show the number on the LEDs".
+The switches 1 to 4 are the number to show, and it is simply the number of the block.
+Mind that the switch 1 is the lowest bit.</p>
+<div class="admonition tip">
+<p class="admonition-title">A tip from a programmer</p>
+<p>Do not set the blocks one by one, it is slow and error-prone.
+Start with all the switches down, and go bit by bit:</p>
+<ol>
+<li>Set the switches 5, 6 and 8 up in all 16 blocks.</li>
+<li>Switch 4: 8 blocks down, 8 blocks up. These are the two lower rows.</li>
+<li>Switch 3: 4 down, 4 up, 4 down, 4 up. These are the second and the fourth rows.</li>
+<li>Switch 2: 2 down, 2 up, and so on. These are the two right columns.</li>
+<li>Switch 1: down, up, down, up... These are the second and the fourth columns.</li>
+</ol>
+<p>Congratulations, you have just counted in binary with your own fingers.</p>
+</div>
+<p>Choose <code>10HZ</code> and <code>normal</code> with the slide switches, plug the cable, and wait for a second:</p>
+<video src="../kit/counter.mp4" autoplay loop muted playsinline></video>
+
+<p>The LEDs count in binary from 0 to 15, and start over.
+Congratulations, you have just built a computer!</p>
+<p>Choose <code>1HZ</code> if you want to follow the numbers.
+You can also switch to <code>manual</code>, then the computer makes one step each time you press the <code>CLK</code> button.</p>
+<p>This program is also a good final test, because it uses all 16 blocks.
+If the counting stumbles, you know exactly which block to inspect.</p>
+<p>Now let us see <a href="../computer/">how it works</a>.</p>
+<details class="question">
+<summary>It does not work!</summary>
+<ul>
+<li><strong>No LED ever lights up.</strong> Is the second slide switch on <code>normal</code>? Is there a clock signal on the pin 2 of <code>U3</code>?</li>
+<li><strong>One number is wrong.</strong> Check the switches of this block, then look for a missed pad or a reversed diode just above it.</li>
+<li><strong>The same LED is wrong all the time.</strong> The problem is not in the blocks, but in something they share: check the resistors R20-27, and the LED itself.</li>
+<li><strong>The counting jumps to another number.</strong> The switch 7 must be on somewhere, it turns "show" into "go to".</li>
+<li><strong>Still nothing.</strong> Compare the markings on the chips with the table, and look for a leg folded under a chip.</li>
+<li><strong>A chip is hot.</strong> Unplug immediately, it is probably reversed.</li>
+</ul>
+</details>
+<hr/>
+<h3>Comments</h3>
+<script src="https://giscus.app/client.js"
+        data-repo="ssloy/ssloy.github.io"
+        data-repo-id="R_kgDOLIjENg"
+        data-category="General"
+        data-category-id="DIC_kwDOLIjENs4CnFkC"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "content.code.annotate", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
