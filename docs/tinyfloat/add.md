@@ -8,15 +8,15 @@ Let us continue discussing the most unoptimized 32-bit software floating-point l
 The library is written in C++ and deliberately avoids built-in floating-point types, relying solely on 32-bit integers.
 The intention is to make the code as readable as possible — no bit-hacks, no clever tricks.
 
-Moreover, I want an extensive documentation on what is happening under the hood.
+Moreover, I want extensive documentation of what is happening under the hood.
 Turns out, the best way to document the C++ code is to make a full rewrite in Python :)
 
 In this writing, I use 8-bit floating point, and ignore special values (`NaN`, `Inf`).
 I rely on Python’s native float only for testing the implementation.
 
 From now on, we work with signed floating point numbers, so I add the last bit we need to get a `Float8` class.
-If you have read previous two chapters, you know that this class has integer `e` and `m` members (standing for exponent and mantissa).
-Here I add `s` member that can take either `1` or `-1` value.
+If you have read the previous two chapters, you know that this class has integer `e` and `m` members (standing for exponent and mantissa).
+Here I add an `s` member that can be either `1` or `-1`.
 This $(s,e,m)$ triplet represents the real number that can be written in scientific notation $s\cdot  m \cdot 2^{e-4}$, check line 17 of the following listing:
 
 ??? example "float8.py"
@@ -24,7 +24,7 @@ This $(s,e,m)$ triplet represents the real number that can be written in scienti
     --8<-- "add/float8a.py"
     ```
 
-Note that `Float8` stores the normalized exponent and mantissa: the hidden bit is restored and denormals are converted into normalized form (lines 10-13).
+Note that `Float8` stores the decoded exponent and mantissa: normal numbers get their hidden bit back, and subnormal numbers get the exponent $-3$ (lines 10-13).
 
 Thus,
 
@@ -38,16 +38,16 @@ and the triplet encodes the number $s\cdot  m \cdot 2^{e-4}$ without any remaini
 ## Rounding
 
 The IEEE754 standard defines a number of rounding modes, but the default rounding mode is the *round-to-nearest-even-on-ties* (RNE) mode.
-Here is an illustration of RNE rounding mode with our 8-bit floating point representation:
+Here is an illustration of the RNE rounding mode with our 8-bit floating point representation:
 
 ![](add/rounding.svg)
 
 The real number 4.65 is closest to the `Float8` value 4.75,
-But 4.875 lies exactly halfway between 4.75 and 5.0; in this case RNE requires rounding to the even of the two representable values.
+but 4.875 lies exactly halfway between 4.75 and 5.0; in this case RNE requires rounding to the even of the two representable values.
 Since the bit pattern of 5.0 (`0b01100100`) is even as an integer, 4.875 rounds to 5.0.
 Similarly, the real number 5.125 rounds to 5.0 and 5.375 rounds to 5.5.
 
-In the above snippet, `from_float()` function takes a python `float` and rounds it up to our `Float8` using RNE mode.
+In the above snippet, the `from_float()` function takes a python `float` and rounds it to our `Float8` using RNE mode.
 The implementation is simple: compute the distance from the real number to all `Float8` values (line 21), identify the closest candidate(s), and apply the RNE tiebreaker.
 
 ## Naïve addition
@@ -101,7 +101,7 @@ Indeed the sum $a+b$ can be represented by the exponent $a_e$ and the mantissa $
 To be stored back into `Float8`, the resulting mantissa must fit into the $[0\dots 31]$ range, and 38 exceeds 31.
 
 That is not a problem: we can divide the mantissa by 2 and increment the exponent.
-This process is called normalization, check the lines 43-49 of the previous listing.
+This process is called normalization, check lines 43-49 of the previous listing.
 
 $$
 9.5 = 38\cdot 2^{2-4} = 19 \cdot 2^{3-4}.
@@ -127,9 +127,9 @@ The sum is 19*2**(3-4) = 9.5, expected 9.5
 ```
 
 ??? tip "Spoiler alert"
-    Do not forget that exponent must also fit into $[-3\dots 3]$ range.
-    Whenever it exceeds the maximum value, IEEE754 standard tells that the result is the special value `Inf`.
-    [TinyFloat](https://github.com/ssloy/tinyfloat) handles infinities correclty, but in this python implementation
+    Do not forget that the exponent must also fit into the $[-3\dots 3]$ range.
+    Whenever it exceeds the maximum value, the IEEE754 standard says that the result is the special value `Inf`.
+    [TinyFloat](https://github.com/ssloy/tinyfloat) handles infinities correctly, but in this python implementation
     I round to the maximum representable float, i.e. $15.5$ (line 51 in the listing).
 
 There is one more catch to handle, let us try to add $4.5$ and $5.25$:
@@ -167,7 +167,7 @@ $$
 a + b  = 39 \cdot 2^{2-4} =  \frac{39}{2} \cdot 2^{3-4}
 $$
 
-Since the mantissa must be integer, our naïve implementation truncates $\frac{39}2 = 19.5$ to $19$, effectively loosing one bit of precision.
+Since the mantissa must be an integer, our naïve implementation truncates $\frac{39}2 = 19.5$ to $19$, effectively losing one bit of precision.
 Under RNE rules, $19.5$ ought to be rounded to $20$.
 I'll postpone the rounding discussion for a moment, but remember that normalization can lead to the loss of one bit of information.
 
@@ -188,8 +188,8 @@ $$
 
 This alignment is made in lines 35-37 of the above listing.
 Note that this procedure is very similar to the normalization (lines 47-49), therefore it has exactly the same rounding problem.
-If $\frac{b_m}{2^{a_e - b_e}}$ is integer, then alignment does not introduce any data loss.
-If, however, it is not integer, we need to do some additional work to correctly round the result.
+If $\frac{b_m}{2^{a_e - b_e}}$ is an integer, then alignment does not introduce any data loss.
+If, however, it is not an integer, we need to do some additional work to correctly round the result.
 
 Here's a quick question for you: why do we shift $b_m$ right instead of shifting $a_m$ left?
 Theoretically, both would result in aligned exponents.
@@ -303,7 +303,7 @@ Note that we did not use the LSB (the sticky one) in the above example.
 Show that three bits are sufficient for the rounding on one condition: the sticky bit is indeed **sticky**.
 
 As the mantissa shifts off the end, it shifts into GRS bits.
-This works basically like a normal shift right, with the exception that the moment that **any** 1 bit get shifted into the sticky bit, it stays 1 from that point on (that’s what makes it sticky).
+This works basically like a normal shift right, with the exception that the moment that **any** 1 bit gets shifted into the sticky bit, it stays 1 from that point on (that’s what makes it sticky).
 
 Check line 38 (also line 50) of the listing:
 ```python
@@ -358,7 +358,7 @@ Let us consider $a = 2.875$ and $b = 2.75$.
 It is easy to compute the true difference of squares $a^2 - b^2 = 0.703125$.
 
 Note that both $a$ and $b$ are **exactly** representable in `Float8`.
-If, however, we compute $a^2-b^2$ in our `Float8` representation, we will get obtain $1.0$ as the result.
+If, however, we compute $a^2-b^2$ in our `Float8` representation, we will obtain $1.0$ as the result.
 The nearest `Float8` to $a^2$ is $8.5$, and $b^2$ is rounded to $7.5$.
 
 $$
@@ -387,13 +387,13 @@ $$
 \end{alignat}
 $$
 
-Then the product $5.5 \cdot 0.125 = 0.6875$, which is again exactly computable in our `Float8` representation, has only $2\%$ of relative error:
+Then the product $5.5 \cdot 0.125 = 0.6875$, which is again exactly computable in our `Float8` representation, has a relative error of only $2\%$:
 
 $$
 \frac{|0.6875 - 0.703125|}{|0.703125|} \approx 0.02.
 $$
 
-$2\%$ of error is much better than $42\%$ we had before!
+A $2\%$ error is much better than the $42\%$ we had before!
 
 
 ### Summation
@@ -453,7 +453,7 @@ Instead of adding numbers in a sequence, you recursively sum pairs of numbers, t
 By always adding numbers of similar size first, pairwise summation keeps as many significant digits as possible, making the final result more accurate than simple sequential addition.
 
 Let us illustrate the idea with working code.
-Here I define two function returning the sum of an array. The first one is the naive, sequential implementation, and the other one implements the binary tree idea:
+Here I define two functions returning the sum of an array. The first one is the naive, sequential implementation, and the other one implements the binary tree idea:
 
 ```python
 def naive_sum(arr):
@@ -527,7 +527,7 @@ This way, `kahan_sum` adds up our $128$ numbers to $1.0$, just like the pairwise
 But wait, `c` is computed with the very same imprecise operations, can we trust it?
 We can. As long as the accumulator is not smaller (in absolute value) than the number we add to it, `c` is equal to the rounding error of the addition **exactly**, down to the last bit.
 
-Let us confront all the implementations on more real world-like data.
+Let us compare all the implementations on more realistic data.
 Here I want to sum $128$ random numbers from the range $(-0.25, 0.25)$:
 
 ```python
@@ -549,7 +549,7 @@ pairwise sum:    -0.03125
 Kahan sum:       0.015625
 True sum:        0.015625
 ```
-As expected, naïve sum is way off the true result, pairwise summation gives a reasonable approximation, and Kahan summation is the best.
+As expected, the naïve sum is way off the true result, pairwise summation gives a reasonable approximation, and Kahan summation is the best.
 Of course, one experiment does not prove anything, so I have repeated it for all the seeds from $0$ to $1999$.
 The average absolute error is $0.125$ for the naïve sum, $0.048$ for the pairwise summation, and only $0.017$ for the Kahan summation.
 

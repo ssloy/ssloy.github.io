@@ -3,7 +3,7 @@
 ## Why Reals Are Hard
 
 Let us talk about numbers and computers.
-First of all, there are three most common families of numbers we are dealing with: integer, rational and real numbers.
+First of all, there are three common families of numbers we are dealing with: integer, rational and real numbers.
 Computers can manipulate integers perfectly, rationals with effort, and reals only in dreams. Most reals cannot even be named by any algorithm, and the few that can still collapse to approximations when stored in finite memory.
 Let me elaborate.
 
@@ -42,7 +42,7 @@ In our context, an algorithm is a textual description (in fact, a computer progr
 The set of texts (computer programs) is **countable**: there are only finitely many programs of length 1, finitely many of length 2, and so on.
 
 The set of real numbers $\mathbb R$, however, is **uncountable** ([Cantor’s diagonal argument](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument)).
-Uncountable sets are "bigger" that countable sets, therefore most real numbers cannot even be described by any program — they are **incomputable**.
+Uncountable sets are "bigger" than countable sets, therefore most real numbers cannot even be described by any program — they are **incomputable**.
 Although there are infinitely many computable reals, they form a countable set — a drop in the ocean compared to all reals.
 
 #### Storage limits: finite precision
@@ -89,9 +89,9 @@ $$
 $$
 
 
-Say, we want to represent the real number $0.1$ with our 7 bit fixed-point numbers.
+Say, we want to represent the real number $0.1$ with our 7-bit fixed-point numbers.
 The closest number we have is $\frac{1}{8} = 0.125$.
-Therefore, we commited a 0.025 error.
+Therefore, we committed a 0.025 error.
 
 Often what matters is how big the error is compared to the size of the number.
 Let us define the notion of **relative error**:
@@ -107,10 +107,10 @@ Let us illustrate the difference between the two:
 
 There are two natural goals that arise when representing real numbers on a computer:
 
-* Cover a huge dynamic range: from tiny numbers like $10^{-30}$ to to huge numbers like $10^{30}$.
+* Cover a huge dynamic range: from tiny numbers like $10^{-30}$ to huge numbers like $10^{30}$.
 * Give decent precision everywhere: the numbers should be relatively close to the true reals.
 
-If we used fixed-point, the numbers are evenly spaced. That’s great for precision but terrible for range: you can’t represent both 
+If we used fixed-point, the numbers would be evenly spaced. That’s great for precision but terrible for range: you can’t represent both 
 $10^{-30}$ and $10^{30}$ unless you use about $200$ bits ($10^{60} \approx 2^{200}$).
 
 The solution is to use a logarithmic distribution of representable numbers:

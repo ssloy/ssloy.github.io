@@ -62,13 +62,13 @@ a\cdot b = 480 \cdot 2^{-2-4} = 7.5.
 $$
 
 The result is correct, but the mantissa must fit into the $[0\dots 31]$ range, and $480$ is way too big.
-We already know what to do, it is the good old normalization (lines 35-37): halve the mantissa and increment the exponent until the mantissa fits.
+We already know what to do, it is good old normalization (lines 35-37): halve the mantissa and increment the exponent until the mantissa fits.
 
 $$
 480 \cdot 2^{-2-4} = 240 \cdot 2^{-1-4} = 120 \cdot 2^{0-4} = 60 \cdot 2^{1-4} = 30 \cdot 2^{2-4}.
 $$
 
-For the addition, one iteration was always enough.
+For addition, one iteration was always enough.
 Here it is not the case: if both $a_m$ and $b_m$ are in the $[16\dots 31]$ range, then their product lies between $16^2 = 256$ and $31^2=961$, so we need to halve it four or five times.
 
 As for the overflow, nothing changes with respect to the previous chapter: we have no infinities here, so if the result is too large, it is replaced by the maximum representable value $15.5$ (line 39).
@@ -94,7 +94,7 @@ As you may have guessed, there is a catch. In fact, there are two of them.
 
 ### Catch #1: rounding
 
-In the previous chapter I needed $2.875^2$ to illustrate the [catastrophic cancellation](add.md#catastrophic-cancellation).
+In the previous chapter I needed $2.875^2$ to illustrate [catastrophic cancellation](add.md#catastrophic-cancellation).
 We had no multiplication back then, so I cheated and computed it with native Python floats.
 Let us do it honestly:
 
@@ -120,7 +120,7 @@ $$
 $$
 
 Our naïve implementation truncates $16.53125$ to $16$, whereas it ought to be rounded to $17$.
-We had the same problem with the addition, but there the normalization could lose one bit at most.
+We had the same problem with addition, but there the normalization could lose one bit at most.
 Here we throw away four or five bits, and we do it for (almost) every product.
 
 ### Catch #2: underflow
@@ -147,7 +147,7 @@ Look at the exponent: $-5$ does not belong to the $[-3\dots 3]$ range.
 This number simply does not exist in `Float8`, there is no way to store it in 8 bits.
 The closest number that does exist is $0.046875$.
 
-The addition never had this problem.
+Addition never had this problem.
 All `Float8` numbers are multiples of the smallest subnormal number $\frac{1}{128}$, therefore their sums and differences are multiples of $\frac{1}{128}$ as well.
 The product of two multiples of $\frac{1}{128}$, however, is a multiple of $\frac{1}{16384}$, and this grid is way too fine for us.
 
@@ -156,7 +156,7 @@ The product of two multiples of $\frac{1}{128}$, however, is a multiple of $\fra
 Both problems have the same cure: we continue to halve the mantissa and to increment the exponent, but this time we do not lose the bits that go off the mantissa.
 We already have the tool for that, the [guard, round and sticky bits](add.md#guard-round-and-sticky-bits-correct-rounding).
 
-The rounding is exactly the same as in the addition, so I have moved it to a separate function `round_grs()`.
+The rounding is exactly the same as for addition, so I have moved it to a separate function `round_grs()`.
 Here is the complete class with all three operations, the multiplication is in lines 73-87:
 
 ??? example "Correct multiplication"
@@ -212,7 +212,7 @@ This behaviour is called **gradual underflow**: the closer we are to zero, the f
 
 ??? tip "Fun fact"
     In floating point, `x*y == 0` does not mean that `x` or `y` is zero, try to multiply $\frac{1}{128}$ by itself.
-    On the other hand, `x-y == 0` does mean that `x == y`. This is precisely what the subnormal numbers are good for:
+    On the other hand, `x-y == 0` does mean that `x == y`. This is precisely what subnormal numbers are good for:
     without them, the difference of two close numbers could be too small to be represented.
 
 The beauty of 8-bit numbers is that there are only $256 \cdot 256 = 65536$ possible products, so we can afford to check them **all**:
@@ -240,14 +240,14 @@ Just for reference, the naïve implementation fails $25652$ times.
 ### Homework assignment #1
 
 In the previous chapter, we needed three extra bits to round a sum correctly.
-For the multiplication, two bits are enough: guard and sticky.
+For multiplication, two bits are enough: guard and sticky.
 Modify the code, run the exhaustive test again, and explain why it works.
 
 ??? question "Spoiler alert"
-    The addition needs the third bit because the normalization can shift the mantissa *left*: the guard bit becomes a part of the mantissa, and the round bit takes its place.
+    Addition needs the third bit because the normalization can shift the mantissa *left*: the guard bit becomes a part of the mantissa, and the round bit takes its place.
     Our multiplication shifts the mantissa only to the right, so the guard bit stays where it is.
     It tells us whether the fractional part is at least $0.5$, and the sticky bit tells us whether there is anything else.
-    I keep all three bits only to share `round_grs()` with the addition.
+    I keep all three bits only to share `round_grs()` with addition.
 
 ## 24-bit mantissas and 32-bit integers
 
@@ -259,12 +259,12 @@ It will silently drop the 16 upper bits of the product, i.e. the most important 
 
 ??? question "Why not `uint64_t`?"
     Any sane person would use it here.
-    However, the goal of TinyFloat is to be portable to the platforms that have nothing but 32-bit integers, and [my own compiler](../tinycompiler/index.md) is one of them.
+    However, the goal of TinyFloat is to be portable to platforms that have nothing but 32-bit integers, and [my own compiler](../tinycompiler/index.md) is one of them.
 
 ### Back to primary school
 
-We have already used the [column addition](print.md#column-addition) to print floats.
-Let us continue with the primary school program, the next topic is the long multiplication.
+We have already used [column addition](print.md#column-addition) to print floats.
+Let us continue with the primary school program, the next topic is long multiplication.
 Say, I want to multiply $47$ by $86$:
 
 ```
@@ -421,7 +421,7 @@ print(float((a*a)*b), float(a*(a*b)))
 The true answer is $8$.
 In the first case, however, the intermediate result $64$ is too large for `Float8`, and it is replaced by the maximum representable value $15.5$.
 With real floats it would be infinity.
-So, the floating-point multiplication is commutative, but it is not associative.
+So, floating-point multiplication is commutative, but it is not associative.
 
 It is not only a problem of toy numbers.
 Let us say that we want to compute the length of a vector $\sqrt{x^2 + y^2}$ for $x = y = 10^{20}$.

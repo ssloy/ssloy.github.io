@@ -97,7 +97,7 @@ $$
 \frac{\text{integer numerator}}{\text{power of two}}
 $$
 
-But floating point has huge dynamic range.
+But floating point has a huge dynamic range.
 The largest finite `double` is greater than $10^{308}$. That number has 309 decimal digits, far beyond what even a 128-bit integer can hold ($10^{38}$ max).
 So we need **high-precision arithmetic (bignums)** to do the exact division without overflow.
 
@@ -123,7 +123,7 @@ That’s technically sound, but I want something simpler and more transparent.
 
 ### Float7 class
 
-I want a dumb, short and foolproof code. I do not want to debug division/remainder computations on bignums.
+I want dumb, short and foolproof code. I do not want to debug division/remainder computations on bignums.
 If you like dumb code, let us revisit our toy 7-bit unsigned float we have built in the previous chapter:
 
 ```py linenums="1" hl_lines="11"
@@ -150,7 +150,7 @@ Altogether we have 128 values.
 ```
 
 We have 128 numbers $v_{e,m}$ indexed by 8 values of $e\in[-4\dots 3]$ and 16 values of $m\in[0\dots 15]$.
-Let us plug in explicitly the values of the anchors into the line 11 of the above python snippet.
+Let us explicitly plug the values of the anchors into line 11 of the above python snippet.
 This way, we can write the general formula:
 
 $$
@@ -178,17 +178,17 @@ for i in range(-2**(n_e-1), 2**(n_e-1)):
 print(numbers)
 ```
 
-Note the lines 6 and 8: 
+Note lines 6 and 8: 
 
 * we increment $e\leftarrow e+1$ if the number is subnormal,
 * and we add $2^{n_m}$ to $m$ if the number is normal $m\leftarrow m+2^{n_m}$.
 
-This way, we have a unique formula for the final number we generate in the line 9.
-In fact, this really means that despite that we actually store $n_m$ bits of $m$ in memory,
+This way, we have a unique formula for the final number we generate in line 9.
+In fact, this really means that although we actually store $n_m$ bits of $m$ in memory,
 it is a $(n_m+1)$-bit unsigned number.
 The extra 5th bit of our `Float7` is not stored explicitly, it is "hidden" and can be recovered from the value of `e`.
 
-It is also means that mantissa $m$ encodes a fixed-point number with 1 bit for the integer part and $n_m$ bits for the fraction.
+It also means that mantissa $m$ encodes a fixed-point number with 1 bit for the integer part and $n_m$ bits for the fraction.
 Therefore, $\frac m {2^{n_m}} \in [0, 2)$.
 Multiplying it by $2^e$ we make the point float by $e$ binary places.
 
@@ -212,7 +212,7 @@ print(float(Float7(93)))
 
 The constructor (line 2) takes a 7-bit pattern and splits it into the exponent $e$ and mantissa $m$, recovering the hidden bit.
 The `__float__()` operator casts our custom class to native python floats.
-Finally, the code prints the 93th floating point:
+Finally, the code prints the 93rd floating point number:
 
 ```
 3.625
@@ -268,7 +268,7 @@ $$
 v = \sum_{i=0}^{10} b_i\ 2^{i-7}
 $$
 
-We can recover its decimal representation by doing the stuff we loved in the primary school - the column addition:
+We can recover its decimal representation by doing the stuff we loved in primary school - column addition:
 
 ```
      0.0078125  * 0
@@ -344,7 +344,7 @@ print(Float7(93))
 
 Line 14 pastes the bit pattern in the correct place of the 11-bit fixed point number `Q4_7`.
 Then the string cast `__str__()` in lines 36-46 does just the column addition over 11 powers of two stored in the `digits` array.
-It is simple as that. Here is the result:
+It is as simple as that. Here is the result:
 
 ```
 03.6250000

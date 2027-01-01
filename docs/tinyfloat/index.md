@@ -34,7 +34,7 @@ Writing it was not difficult (see the corresponding series of articles), but des
 A good description requires colorful examples. I'm allergic to illustrations involving Fibonacci numbers.
 How many times can you do that?!
 
-Since my language is extremely primitive, I need simple examples, but ones that are as more "wow" as possible.
+Since my language is extremely primitive, I need simple examples, but ones that are as "wow" as possible.
 Ray tracing and demoscene are perfect for this.
 Here is the result of [one of the examples](https://github.com/ssloy/tinycompiler/blob/main/test-programs/gfx/raytracer.wend) written in my language:
 
@@ -58,7 +58,7 @@ Here are some of the myths I am fighting against:
 
     ![](home/myths-a.png)
 
-    Indeed, most decimal fractions, such as 0.1, are not accurately represented with a floating point:
+    Indeed, most decimal fractions, such as 0.1, are not accurately represented in floating point:
 
     ![](home/myths-b.png)
 
