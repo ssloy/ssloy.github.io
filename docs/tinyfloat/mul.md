@@ -346,7 +346,7 @@ In the code, the upper and the lower halves are called `mantissa` and `mantissa_
 
 ![Long multiplication in base 4096: the partial products are cut into the upper and the lower halves of the result](mul/long-multiplication.svg)
 
-You can find the C++ code of the multiplication in the [TinyFloat repository](https://github.com/ssloy/tinyfloat/blob/main/tinyfloat.cpp#L178).
+You can find the C++ code of the multiplication in the [TinyFloat repository](https://github.com/ssloy/tinyfloat/blob/011be705d8ee944d747a4878f5a62f258361177b/tinyfloat.cpp#L178-L226).
 
 ### Homework assignment #2
 
