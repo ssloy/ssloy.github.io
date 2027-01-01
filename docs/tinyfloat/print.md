@@ -163,10 +163,11 @@ $$
 
 This reflects the distinction between **subnormals** (first case) and **normals** (second case).
 Therefore, we can rewrite the above snippet in the following form:
-```py linenums="1" hl_lines="5 7"
+```py linenums="1" hl_lines="6 8"
 numbers = []
-for e in range(-2**(n_e-1), 2**(n_e-1)):
+for i in range(-2**(n_e-1), 2**(n_e-1)):
     for m in range(2**n_m):
+        e = i               # a copy, since we may modify it
         if e == -2**(n_e-1):
             e += 1          # subnormal number
         else:
@@ -176,7 +177,7 @@ for e in range(-2**(n_e-1), 2**(n_e-1)):
 print(numbers)
 ```
 
-Note the lines 5 and 7: 
+Note the lines 6 and 8: 
 
 * we increment $e\leftarrow e+1$ if the number is subnormal,
 * and we add $2^{n_m}$ to $m$ if the number is normal $m\leftarrow m+2^{n_m}$.
